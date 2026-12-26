@@ -78,7 +78,7 @@ const portfolioCopy = {
       ],
     },
     proof: [
-      { value: "6+", label: "projets d’ingénierie menés" },
+      { value: "13", label: "projets d’ingénierie menés" },
       { value: "−52%", label: "de masse sur la structure Créalab v2" },
       { value: "3 domaines", label: "mécanique · électronique · IA" },
       { value: "100% local", label: "IA embarquée, sans cloud" },
@@ -182,6 +182,28 @@ const portfolioCopy = {
         accent: "cyan",
       },
       {
+        slug: "nemesis-drone-autonome",
+        title: "Nemesis, drone autonome",
+        label: "Proteus DeVinci",
+        description:
+          "Drone autonome d’interception avec vision embarquée, conçu au sein d’une association étudiante de défense.",
+        role: "Chef du pôle avionique : besoins, choix techniques et intégration.",
+        stack: ["Avionique", "Systèmes embarqués", "Vision"],
+        image: "/projects/nemesis-schema.webp",
+        accent: "cyan",
+      },
+      {
+        slug: "aileron-actif",
+        title: "Aileron actif automobile",
+        label: "Ingénierie système",
+        description:
+          "Modèle d’un aileron inspiré de la Ford GT : il se déploie à haute vitesse et sert d’aérofrein au freinage.",
+        role: "Analyse fonctionnelle, machine à états, régulation et visualisation 3D.",
+        stack: ["Simulink", "Stateflow", "MATLAB", "PI"],
+        image: "/projects/aileron-actif-etats.webp",
+        accent: "amber",
+      },
+      {
         slug: "robot-dog-davinci-bot",
         title: "Robot Dog / DaVinci Bot",
         label: "Robotique associative",
@@ -193,6 +215,28 @@ const portfolioCopy = {
         accent: "amber",
       },
       {
+        slug: "drone-naval",
+        title: "Drone naval autonome",
+        label: "Contrôle, en cours",
+        description:
+          "Régulation du cap et de la vitesse d’un drone naval soumis aux vagues et au vent.",
+        role: "Modélisation et régulation sous MATLAB.",
+        stack: ["MATLAB", "PID", "Équations d’état"],
+        image: "/projects/drone-naval-boucle.webp",
+        accent: "cyan",
+      },
+      {
+        slug: "chauffage-intelligent",
+        title: "Chauffage intelligent",
+        label: "IoT & prototype",
+        description:
+          "Maquette de maison connectée : le chauffage se déclenche quand quelqu’un entre dans la pièce.",
+        role: "Projet d’équipe : maquette 3D, électronique et interface de pilotage.",
+        stack: ["ESP32", "Wi-Fi", "Capteurs", "Impression 3D"],
+        image: "/projects/chauffage-iot-demo.webp",
+        accent: "green",
+      },
+      {
         slug: "smart-screen",
         title: "Smart Screen",
         label: "Stage DaVinci Bot",
@@ -202,6 +246,17 @@ const portfolioCopy = {
         stack: ["Raspberry Pi", "WebRTC", "WebSocket", "HTML/JS"],
         image: "/projects/smart-screen-raspberry-stand.webp",
         accent: "green",
+      },
+      {
+        slug: "prediction-silice",
+        title: "Prédiction du taux de silice",
+        label: "Machine learning",
+        description:
+          "Estimer l’impureté d’un minerai de fer à partir des capteurs d’une usine, et savoir dire quand ils ne suffisent pas.",
+        role: "Protocole d’évaluation, métriques et nettoyage des données.",
+        stack: ["Python", "Scikit-learn", "Pandas"],
+        image: "/projects/silice-modeles.webp",
+        accent: "amber",
       },
       {
         slug: "assistant-vocal-ia",
@@ -218,11 +273,33 @@ const portfolioCopy = {
         title: "Générateur automatique de DOE",
         label: "Automatisation",
         description:
-          "Outil pensé pour accélérer la génération structurée de plans d’expériences.",
-        role: "Structuration logique, génération et interface d’usage.",
+          "Outil interne de Pian Entreprise qui automatise les dossiers des ouvrages exécutés, remis en fin de chantier.",
+        role: "Conception de l’outil, catalogue et génération PDF.",
         stack: ["Python", "Automatisation", "Données"],
         image: "/projects/auto-doe-interface.webp",
         accent: "cyan",
+      },
+      {
+        slug: "liv-in-paris",
+        title: "Liv’in Paris",
+        label: "Algorithmes & données",
+        description:
+          "Application de livraison de repas qui calcule le trajet du cuisinier au client sur le réseau du métro.",
+        role: "Développement C# en équipe de 3 : base de données, comptes et commandes.",
+        stack: ["C#", "MySQL", "Dijkstra", "Graphes"],
+        image: "/projects/liv-in-paris-reseau.webp",
+        accent: "cyan",
+      },
+      {
+        slug: "jeu-de-role-cpp",
+        title: "Jeu de rôle en C++",
+        label: "Programmation objet",
+        description:
+          "Jeu de combat au tour par tour en console, où chaque adversaire peut être vaincu ou épargné.",
+        role: "Architecture des classes, combats et inventaire.",
+        stack: ["C++", "POO", "CSV"],
+        image: "/projects/jeu-de-role-combat.webp",
+        accent: "green",
       },
       {
         slug: "lampe-connectee-modelisee",
@@ -296,7 +373,7 @@ const portfolioCopy = {
     skills: [
       {
         title: "Robotique & mécatronique",
-        items: ["SolidWorks", "Impression 3D", "Moteurs", "Prototypage", "Architecture système"],
+        items: ["SolidWorks", "Impression 3D", "Moteurs", "Prototypage", "Architecture système", "MATLAB / Simulink", "Stateflow"],
       },
       {
         title: "Électronique & embarqué",
@@ -380,7 +457,7 @@ const portfolioCopy = {
       ],
     },
     proof: [
-      { value: "6+", label: "engineering projects delivered" },
+      { value: "13", label: "engineering projects delivered" },
       { value: "−52%", label: "mass cut on Créalab structure v2" },
       { value: "3 domains", label: "mechanics · electronics · AI" },
       { value: "100% local", label: "on-device AI, no cloud" },
@@ -481,6 +558,28 @@ const portfolioCopy = {
         accent: "cyan",
       },
       {
+        slug: "nemesis-drone-autonome",
+        title: "Nemesis, autonomous drone",
+        label: "Proteus DeVinci",
+        description:
+          "Autonomous interceptor drone with onboard vision, designed within a student defence association.",
+        role: "Avionics lead: requirements, technical choices and integration.",
+        stack: ["Avionics", "Embedded systems", "Vision"],
+        image: "/projects/nemesis-schema.webp",
+        accent: "cyan",
+      },
+      {
+        slug: "aileron-actif",
+        title: "Active car rear wing",
+        label: "Systems engineering",
+        description:
+          "Model of a rear wing inspired by the Ford GT: it deploys at high speed and acts as an airbrake.",
+        role: "Functional analysis, state machine, control loop and 3D view.",
+        stack: ["Simulink", "Stateflow", "MATLAB", "PI"],
+        image: "/projects/aileron-actif-etats.webp",
+        accent: "amber",
+      },
+      {
         slug: "robot-dog-davinci-bot",
         title: "Robot Dog / DaVinci Bot",
         label: "Robotics association",
@@ -490,6 +589,28 @@ const portfolioCopy = {
         stack: ["Robotics", "Mechanics", "Prototyping"],
         image: "/projects/davinci-bot-motor-assembly.webp",
         accent: "amber",
+      },
+      {
+        slug: "drone-naval",
+        title: "Autonomous naval drone",
+        label: "Control, in progress",
+        description:
+          "Heading and speed control of a naval drone facing waves and wind.",
+        role: "Modelling and control in MATLAB.",
+        stack: ["MATLAB", "PID", "State space"],
+        image: "/projects/drone-naval-boucle.webp",
+        accent: "cyan",
+      },
+      {
+        slug: "chauffage-intelligent",
+        title: "Smart heating",
+        label: "IoT & prototype",
+        description:
+          "Connected house model: the heating switches on when someone enters the room.",
+        role: "Team project: 3D-printed model, electronics and control interface.",
+        stack: ["ESP32", "Wi-Fi", "Sensors", "3D printing"],
+        image: "/projects/chauffage-iot-demo.webp",
+        accent: "green",
       },
       {
         slug: "smart-screen",
@@ -503,6 +624,17 @@ const portfolioCopy = {
         accent: "green",
       },
       {
+        slug: "prediction-silice",
+        title: "Silica content prediction",
+        label: "Machine learning",
+        description:
+          "Estimating iron ore impurity from plant sensors, and knowing when they are not enough.",
+        role: "Evaluation protocol, metrics and data cleaning.",
+        stack: ["Python", "Scikit-learn", "Pandas"],
+        image: "/projects/silice-modeles.webp",
+        accent: "amber",
+      },
+      {
         slug: "assistant-vocal-ia",
         title: "AI voice assistant",
         label: "Local AI",
@@ -514,14 +646,36 @@ const portfolioCopy = {
       },
       {
         slug: "generateur-doe",
-        title: "Automatic DOE generator",
+        title: "Automatic as-built file generator (DOE)",
         label: "Automation",
         description:
-          "Tool designed to accelerate structured design-of-experiments generation.",
-        role: "Logic structuring, generation and usage interface.",
+          "Internal tool for Pian Entreprise that automates as-built documentation files (DOE), delivered at the end of a construction project.",
+        role: "Tool design, catalogue and PDF generation.",
         stack: ["Python", "Automation", "Data"],
         image: "/projects/auto-doe-interface.webp",
         accent: "cyan",
+      },
+      {
+        slug: "liv-in-paris",
+        title: "Liv’in Paris",
+        label: "Algorithms & data",
+        description:
+          "Meal delivery app that computes the route from cook to customer across the metro network.",
+        role: "C# development in a team of 3: database, accounts and orders.",
+        stack: ["C#", "MySQL", "Dijkstra", "Graphs"],
+        image: "/projects/liv-in-paris-reseau.webp",
+        accent: "cyan",
+      },
+      {
+        slug: "jeu-de-role-cpp",
+        title: "C++ role-playing game",
+        label: "Object-oriented programming",
+        description:
+          "Turn-based console combat game where every opponent can be defeated or spared.",
+        role: "Class architecture, combat and inventory.",
+        stack: ["C++", "OOP", "CSV"],
+        image: "/projects/jeu-de-role-combat.webp",
+        accent: "green",
       },
       {
         slug: "lampe-connectee-modelisee",
@@ -594,7 +748,7 @@ const portfolioCopy = {
     skills: [
       {
         title: "Robotics & mechatronics",
-        items: ["SolidWorks", "3D printing", "Motors", "Prototyping", "System architecture"],
+        items: ["SolidWorks", "3D printing", "Motors", "Prototyping", "System architecture", "MATLAB / Simulink", "Stateflow"],
       },
       {
         title: "Electronics & embedded",

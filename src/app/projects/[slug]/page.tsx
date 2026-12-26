@@ -617,7 +617,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                 </h2>
               </div>
               <p className="max-w-xl text-sm leading-6 text-slate-400">
-                Ces images replacent le prototype dans son contexte d’usage : interface, contrôle, tutoriels et démonstration.
+                Ces visuels replacent le projet dans son contexte : prototype, interface, données et démonstration.
               </p>
             </div>
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">

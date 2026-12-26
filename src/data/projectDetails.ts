@@ -543,28 +543,357 @@ export const projectDetails: ProjectDetail[] = [
     title: "Générateur automatique de DOE",
     label: "Automatisation",
     summary:
-      "Outil de génération de plans d’expériences pour structurer plus rapidement des essais et scénarios de test.",
+      "Outil interne développé pour Pian Entreprise, qui automatise la production des dossiers des ouvrages exécutés (DOE) remis en fin de chantier.",
     heroImage: "/projects/auto-doe-interface.webp",
     heroVariant: "macbook-scroll",
     imageAlt: "Interface du générateur automatique de DOE avec catalogue de matériaux et génération PDF",
-    role: "Structuration de la logique, génération des sorties et réflexion sur l’usage par un utilisateur technique.",
+    role: "Conception de l’outil, catalogue de matériaux et de clients, génération du dossier en PDF.",
     stack: ["Python", "Automatisation", "Données", "Interface"],
     sections: [
       {
         title: "Pourquoi ce projet",
         body:
-          "Un plan d’expériences demande de la rigueur et peut devenir répétitif. L’idée est de transformer cette logique en outil plus rapide à utiliser.",
+          "À la fin d’un chantier, il faut réunir les fiches des matériaux posés, les plans et les documents du projet dans un dossier unique. C’est un travail rigoureux et très répétitif.",
       },
       {
         title: "Ce que le prototype apporte",
         body:
-          "Le projet formalise des entrées, génère une structure d’essais et rend le résultat plus facile à modifier ou partager.",
+          "On renseigne le chantier, on sélectionne les matériaux dans un catalogue, on ajoute les plans de récolement, et l’outil génère le dossier en PDF avec ses annexes.",
       },
     ],
     learnings: [
-      "Transformer une méthode technique en outil logiciel.",
+      "Transformer une tâche de bureau d’étude en outil logiciel.",
       "Clarifier les données d’entrée et les formats de sortie.",
       "Construire pour gagner du temps sur une tâche répétable.",
+    ],
+  },
+  {
+    slug: "nemesis-drone-autonome",
+    title: "Nemesis, drone autonome",
+    label: "Proteus DeVinci - avionique & vision embarquée",
+    summary:
+      "Conception d’un drone autonome d’interception, destiné à contrer des drones hostiles, au sein de l’association étudiante de défense Proteus DeVinci. Le projet est en cours.",
+    heroImage: "/projects/nemesis-schema.webp",
+    imageAlt: "Schéma de principe d’un drone quadrirotor : caméra, calcul embarqué, contrôleur de vol, moteurs et ESC",
+    role:
+      "Chef du pôle avionique : définition des besoins, coordination des choix techniques, organisation du pôle et lien avec les équipes mécanique et IA.",
+    stack: ["Avionique", "Systèmes embarqués", "Vision par ordinateur", "ESC", "Gestion d’équipe"],
+    sections: [
+      {
+        title: "Objectif",
+        body:
+          "Embarquer sur un même drone la caméra, le calcul de vision et le contrôle de vol, pour qu’il puisse suivre une cible sans pilotage manuel.",
+      },
+      {
+        title: "Le rôle de l’avionique",
+        body:
+          "Le pôle choisit et relie les composants : alimentation, moteurs, contrôleur de vol, caméra et carte de calcul. Il prépare aussi l’interface par laquelle l’équipe IA enverra ses consignes de pilotage.",
+      },
+      {
+        title: "Où en est le projet",
+        body:
+          "Les composants sont choisis et commandés. La prochaine étape est de les tester au banc, un par un, avant de les assembler.",
+      },
+      {
+        title: "La suite",
+        body:
+          "Après le banc viendront la configuration du logiciel de vol, puis l’intégration avec les travaux du pôle IA.",
+      },
+    ],
+    learnings: [
+      "Traduire un besoin de mission en choix de composants compatibles entre eux.",
+      "Coordonner un pôle technique et ses échanges avec la mécanique et l’IA.",
+      "Préparer des essais au banc avant toute intégration.",
+    ],
+  },
+  {
+    slug: "aileron-actif",
+    title: "Aileron actif automobile",
+    label: "Ingénierie système & simulation",
+    summary:
+      "Modélisation d’un aileron arrière inspiré de la Ford GT, qui se déploie seul à haute vitesse et se redresse au freinage pour servir d’aérofrein.",
+    heroImage: "/projects/aileron-actif-etats.webp",
+    imageAlt: "Trois états de l’aileron simulé : replié, déployé à 15 degrés, aérofrein à 45 degrés",
+    role:
+      "Analyse fonctionnelle, écriture des exigences, machine à états, régulation de l’angle et visualisation 3D.",
+    stack: ["Simulink", "Stateflow", "MATLAB", "Régulation PI", "Ingénierie système"],
+    sections: [
+      {
+        title: "Partir du besoin",
+        body:
+          "Le projet commence par un diagramme pieuvre : ce qui entoure l’aileron, et ce qu’il doit faire pour chaque élément. Les fonctions reçoivent ensuite des niveaux, qui deviennent les exigences du modèle.",
+      },
+      {
+        title: "Décider",
+        body:
+          "Une machine à états Stateflow lit la vitesse et le frein, puis choisit la position : replié, déployé ou aérofrein.",
+      },
+      {
+        title: "Asservir",
+        body:
+          "Un régulateur PI en boucle fermée amène l’aileron à l’angle demandé. Le moteur est représenté par une fonction de transfert du premier ordre.",
+      },
+      {
+        title: "Vérifier",
+        body:
+          "Des boutons accélérer et freiner pilotent la simulation en direct. En simulation, l’aileron sort vers 120 km/h, se stabilise à 15°, puis monte jusqu’à environ 45° au freinage.",
+      },
+    ],
+    learnings: [
+      "Passer d’un besoin à des exigences, puis à un modèle qui les respecte.",
+      "Séparer la décision, confiée à la machine à états, de l’asservissement.",
+      "Rendre une simulation lisible grâce à une vue 3D animée.",
+    ],
+    video: {
+      src: "/projects/aileron-actif-simulation.mp4",
+      poster: "/projects/aileron-actif-simulation-poster.webp",
+      caption: "Simulation en direct",
+      description:
+        "À gauche, le modèle Simulink et ses commandes. À droite, la vue 3D générée sous MATLAB.",
+    },
+    gallery: [
+      {
+        src: "/projects/aileron-actif-simulink.webp",
+        fit: "contain",
+        alt: "Schéma Simulink de l’aileron actif",
+        caption: "Modèle Simulink",
+        description:
+          "De gauche à droite : les pédales, la machine à états, la boucle de régulation et la vue 3D.",
+      },
+      {
+        src: "/projects/aileron-actif-courbes.webp",
+        fit: "contain",
+        alt: "Courbes de la vitesse simulée et de l’angle de l’aileron",
+        caption: "Vitesse et angle",
+        description:
+          "Valeurs relevées sur la vidéo de simulation. L’aileron se redresse à chaque freinage à haute vitesse.",
+      },
+    ],
+  },
+  {
+    slug: "drone-naval",
+    title: "Drone naval autonome",
+    label: "Théorie du contrôle - projet en cours",
+    summary:
+      "Faire tenir un cap et une vitesse à un drone naval, malgré les vagues et le vent qui le dévient en permanence.",
+    heroImage: "/projects/drone-naval-boucle.webp",
+    imageAlt: "Schéma de la boucle de régulation d’un drone naval soumis aux vagues et au vent",
+    role:
+      "Modélisation du drone et régulation du cap et de la vitesse sous MATLAB, dans le cadre du cours de théorie du contrôle.",
+    stack: ["MATLAB", "PID", "Équations d’état", "Régulation"],
+    sections: [
+      {
+        title: "Problème",
+        body:
+          "Un bateau ne va jamais exactement où on le pointe. Les vagues et le vent agissent comme des perturbations, que le régulateur doit compenser sans connaître leur valeur à l’avance.",
+      },
+      {
+        title: "Approche",
+        body:
+          "Le comportement du drone est décrit par des équations d’état. Un régulateur compare le cap et la vitesse mesurés à la consigne, puis corrige l’écart.",
+      },
+      {
+        title: "Avancement",
+        body:
+          "Le projet est en cours. Les résultats de simulation seront ajoutés ici une fois le travail rendu.",
+      },
+    ],
+    learnings: [
+      "Représenter un système physique par des équations d’état.",
+      "Raisonner en consigne, mesure, erreur et perturbation.",
+      "Chercher un compromis entre rapidité et stabilité.",
+    ],
+  },
+  {
+    slug: "chauffage-intelligent",
+    title: "Chauffage intelligent",
+    label: "IoT & prototype fonctionnel",
+    summary:
+      "Une maquette de maison connectée où le chauffage ne se met en route que lorsqu’une personne entre dans la pièce.",
+    heroImage: "/projects/chauffage-iot-demo.webp",
+    imageAlt: "Maquette de maison imprimée en 3D à côté de l’interface de pilotage du chauffage",
+    role:
+      "Projet d’équipe : conception de la maquette, électronique autour de l’ESP32 et interface de pilotage.",
+    stack: ["ESP32", "Wi-Fi", "Capteur de mouvement", "Impression 3D", "Interface"],
+    sections: [
+      {
+        title: "Problème",
+        body:
+          "Chauffer une pièce vide coûte de l’énergie pour rien. Le projet relie donc le chauffage à une présence réelle.",
+      },
+      {
+        title: "Fonctionnement",
+        body:
+          "Un capteur de mouvement détecte l’entrée d’une personne. L’ESP32, connectée en Wi-Fi, met alors le chauffage en route.",
+      },
+      {
+        title: "Interface",
+        body:
+          "L’application affiche la température de la pièce en direct, permet de régler la consigne et montre l’installation dans une vue 3D.",
+      },
+      {
+        title: "Maquette",
+        body:
+          "La maison est modélisée puis imprimée en 3D, avec les composants installés à l’intérieur, pour montrer le système en conditions réelles.",
+      },
+    ],
+    learnings: [
+      "Relier un capteur, un actionneur et une interface dans une même chaîne.",
+      "Concevoir une maquette qui accueille vraiment l’électronique.",
+      "Présenter un prototype qui fonctionne devant un public.",
+    ],
+    gallery: [
+      {
+        src: "/projects/chauffage-iot-maquette.webp",
+        alt: "Maquette de maison imprimée en 3D avec ses capteurs",
+        caption: "La maquette",
+        description:
+          "La maison imprimée en 3D, avec l’électronique visible par la porte et le montage extérieur.",
+      },
+    ],
+  },
+  {
+    slug: "prediction-silice",
+    title: "Prédiction du taux de silice",
+    label: "Machine learning - données industrielles",
+    summary:
+      "Peut-on estimer l’impureté d’un minerai de fer avec les capteurs de l’usine, avant le résultat du laboratoire ? Une étude à quatre sur 737 453 lignes de données.",
+    heroImage: "/projects/silice-modeles.webp",
+    imageAlt: "Comparaison de l’erreur de six modèles avec une référence médiane",
+    role:
+      "Responsable du protocole d’évaluation, des métriques et de la référence. Participation au nettoyage des données.",
+    stack: ["Python", "Scikit-learn", "Pandas", "Séries temporelles"],
+    sections: [
+      {
+        title: "Contexte",
+        body:
+          "Le laboratoire mesure la silice environ une fois par heure, donc les opérateurs réagissent tard. L’idée est de l’estimer à partir de 19 capteurs de l’usine.",
+      },
+      {
+        title: "Des données trompeuses",
+        body:
+          "J’ai repéré un plateau anormal : une même analyse de laboratoire recopiée pendant 33 jours. Ce type de valeurs a été écarté pour n’évaluer les modèles que sur de vraies mesures.",
+      },
+      {
+        title: "Un protocole honnête",
+        body:
+          "Un découpage au hasard mélange le passé et le futur, et donne des scores trop flatteurs. Les données sont donc séparées dans l’ordre du temps, et le mois de test n’a servi qu’une fois.",
+      },
+      {
+        title: "Résultat",
+        body:
+          "Le meilleur modèle réduit l’erreur de 6 % en validation, mais ce gain ne se confirme pas au test. Conclusion : ces capteurs ne suffisent pas, et une mesure de laboratoire plus rapide aiderait davantage l’usine.",
+      },
+    ],
+    learnings: [
+      "Se méfier d’un bon score tant que le protocole n’est pas solide.",
+      "Comparer chaque modèle à une référence simple.",
+      "Assumer un résultat négatif et en tirer une recommandation utile.",
+    ],
+    gallery: [
+      {
+        src: "/projects/silice-valeurs-recopiees.webp",
+        fit: "contain",
+        alt: "Valeurs de laboratoire recopiées sur de longues périodes",
+        caption: "Valeurs recopiées",
+        description:
+          "En rouge, les périodes où une même valeur est répétée au lieu d’être mesurée.",
+      },
+      {
+        src: "/projects/silice-decoupage.webp",
+        fit: "contain",
+        alt: "Découpage chronologique entre entraînement, validation et test",
+        caption: "Découpage chronologique",
+        description:
+          "Entraînement, validation et test se suivent dans le temps, avec 24 heures d’écart.",
+      },
+    ],
+  },
+  {
+    slug: "liv-in-paris",
+    title: "Liv’in Paris",
+    label: "Algorithmes de graphes & base de données",
+    summary:
+      "Une application qui met en relation clients et cuisiniers, puis calcule le meilleur trajet de livraison sur le réseau du métro parisien.",
+    heroImage: "/projects/liv-in-paris-reseau.webp",
+    imageAlt: "Réseau du métro parisien avec un plus court chemin mis en évidence",
+    role:
+      "Développement en équipe de 3 : base de données, gestion des utilisateurs et des commandes, statistiques.",
+    stack: ["C#", "MySQL", "Dijkstra", "Bellman-Ford", "Floyd-Warshall", "SkiaSharp"],
+    sections: [
+      {
+        title: "Le service",
+        body:
+          "Un client commande un plat, un cuisinier le prépare et le livre. L’application gère les comptes, les commandes et l’administration, avec une base MySQL.",
+      },
+      {
+        title: "Du plan au graphe",
+        body:
+          "Les stations de métro sont lues dans un fichier de données, puis reliées pour former un graphe que le programme peut parcourir.",
+      },
+      {
+        title: "Trouver le trajet",
+        body:
+          "L’adresse est convertie en coordonnées, puis rattachée à la station la plus proche. Trois algorithmes sont comparés : Dijkstra, Bellman-Ford et Floyd-Warshall.",
+      },
+      {
+        title: "Aller plus loin",
+        body:
+          "La coloration de Welsh-Powell analyse les relations entre clients et cuisiniers. Les données s’exportent en JSON et en XML.",
+      },
+    ],
+    learnings: [
+      "Traduire un réseau réel en graphe exploitable.",
+      "Comparer plusieurs algorithmes sur un même problème.",
+      "Travailler à trois sur une même base de code avec Git.",
+    ],
+    gallery: [
+      {
+        src: "/projects/liv-in-paris-application.webp",
+        alt: "Carte du métro générée par l’application",
+        caption: "Image générée par l’application",
+        description:
+          "Le graphe des stations, dessiné par le programme avec SkiaSharp.",
+      },
+    ],
+  },
+  {
+    slug: "jeu-de-role-cpp",
+    title: "Jeu de rôle en C++",
+    label: "Programmation orientée objet",
+    summary:
+      "Un jeu de combat au tour par tour dans la console, où l’on peut vaincre ses adversaires ou gagner leur clémence.",
+    heroImage: "/projects/jeu-de-role-combat.webp",
+    imageAlt: "Écran de combat du jeu de rôle dans la console",
+    role:
+      "Conception des classes, système de combat, inventaire et chargement des données.",
+    stack: ["C++", "POO", "Polymorphisme", "CSV"],
+    sections: [
+      {
+        title: "Principe",
+        body:
+          "À chaque tour, le joueur attaque, utilise un objet ou tente une action. Certaines actions font monter une jauge de clémence, qui permet d’épargner le monstre.",
+      },
+      {
+        title: "Architecture",
+        body:
+          "Une classe abstraite décrit tous les monstres. Les adversaires normaux, les mini-boss et les boss en héritent et adaptent leur comportement.",
+      },
+      {
+        title: "Données séparées du code",
+        body:
+          "Les monstres et les objets sont chargés depuis des fichiers CSV. On peut donc enrichir le jeu sans toucher au programme.",
+      },
+      {
+        title: "Plusieurs fins",
+        body:
+          "La fin dépend des choix du joueur : tout combattre, tout épargner, ou un mélange des deux.",
+      },
+    ],
+    learnings: [
+      "Structurer un programme avec l’héritage et le polymorphisme.",
+      "Gérer la mémoire avec des pointeurs intelligents.",
+      "Séparer les données de la logique du jeu.",
     ],
   },
   {
