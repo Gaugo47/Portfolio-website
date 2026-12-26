@@ -709,12 +709,12 @@ export const projectDetails: ProjectDetail[] = [
     title: "Chauffage intelligent",
     label: "IoT & prototype fonctionnel",
     summary:
-      "Une maquette de maison connectée où le chauffage ne se met en route que lorsqu’une personne entre dans la pièce.",
+      "Une maquette de maison connectée et son jumeau numérique, où le chauffage ne se met en route que lorsqu’une personne entre dans la pièce.",
     heroImage: "/projects/chauffage-iot-demo.webp",
     imageAlt: "Maquette de maison imprimée en 3D à côté de l’interface de pilotage du chauffage",
     role:
       "Projet d’équipe : conception de la maquette, électronique autour de l’ESP32 et interface de pilotage.",
-    stack: ["ESP32", "Wi-Fi", "Capteur de mouvement", "Impression 3D", "Interface"],
+    stack: ["ESP32", "Wi-Fi", "Capteur de mouvement", "Jumeau numérique", "Impression 3D"],
     sections: [
       {
         title: "Problème",
@@ -727,9 +727,9 @@ export const projectDetails: ProjectDetail[] = [
           "Un capteur de mouvement détecte l’entrée d’une personne. L’ESP32, connectée en Wi-Fi, met alors le chauffage en route.",
       },
       {
-        title: "Interface",
+        title: "Jumeau numérique",
         body:
-          "L’application affiche la température de la pièce en direct, permet de régler la consigne et montre l’installation dans une vue 3D.",
+          "L’application présente un jumeau numérique de la maison : une vue 3D de la pièce et de ses équipements, avec la température en direct et le réglage de la consigne.",
       },
       {
         title: "Maquette",

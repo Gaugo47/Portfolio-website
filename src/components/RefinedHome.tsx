@@ -230,9 +230,9 @@ const portfolioCopy = {
         title: "Chauffage intelligent",
         label: "IoT & prototype",
         description:
-          "Maquette de maison connectée : le chauffage se déclenche quand quelqu’un entre dans la pièce.",
+          "Maquette de maison connectée et son jumeau numérique : le chauffage se déclenche quand quelqu’un entre dans la pièce.",
         role: "Projet d’équipe : maquette 3D, électronique et interface de pilotage.",
-        stack: ["ESP32", "Wi-Fi", "Capteurs", "Impression 3D"],
+        stack: ["ESP32", "Capteurs", "Jumeau numérique", "Impression 3D"],
         image: "/projects/chauffage-iot-demo.webp",
         accent: "green",
       },
@@ -606,9 +606,9 @@ const portfolioCopy = {
         title: "Smart heating",
         label: "IoT & prototype",
         description:
-          "Connected house model: the heating switches on when someone enters the room.",
+          "Connected house model with its digital twin: the heating switches on when someone enters the room.",
         role: "Team project: 3D-printed model, electronics and control interface.",
-        stack: ["ESP32", "Wi-Fi", "Sensors", "3D printing"],
+        stack: ["ESP32", "Sensors", "Digital twin", "3D printing"],
         image: "/projects/chauffage-iot-demo.webp",
         accent: "green",
       },
