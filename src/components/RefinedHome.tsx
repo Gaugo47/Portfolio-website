@@ -189,7 +189,7 @@ const portfolioCopy = {
           "Drone autonome d’interception avec vision embarquée, conçu au sein d’une association étudiante de défense.",
         role: "Chef du pôle avionique : besoins, choix techniques et intégration.",
         stack: ["Avionique", "Systèmes embarqués", "Vision"],
-        image: "/projects/nemesis-schema.webp",
+        image: "/projects/nemesis-drone.webp",
         accent: "cyan",
       },
       {
@@ -565,7 +565,7 @@ const portfolioCopy = {
           "Autonomous interceptor drone with onboard vision, designed within a student defence association.",
         role: "Avionics lead: requirements, technical choices and integration.",
         stack: ["Avionics", "Embedded systems", "Vision"],
-        image: "/projects/nemesis-schema.webp",
+        image: "/projects/nemesis-drone.webp",
         accent: "cyan",
       },
       {

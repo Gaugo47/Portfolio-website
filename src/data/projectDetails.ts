@@ -573,8 +573,8 @@ export const projectDetails: ProjectDetail[] = [
     label: "Proteus DeVinci - avionique & vision embarquée",
     summary:
       "Conception d’un drone autonome d’interception, destiné à contrer des drones hostiles, au sein de l’association étudiante de défense Proteus DeVinci. Le projet est en cours.",
-    heroImage: "/projects/nemesis-schema.webp",
-    imageAlt: "Schéma de principe d’un drone quadrirotor : caméra, calcul embarqué, contrôleur de vol, moteurs et ESC",
+    heroImage: "/projects/nemesis-drone.webp",
+    imageAlt: "Drone Nemesis dans sa mallette, avec le schéma de sa chaîne avionique : caméra, calcul embarqué, contrôleur de vol, moteurs et alimentation",
     role:
       "Chef du pôle avionique : définition des besoins, coordination des choix techniques, organisation du pôle et lien avec les équipes mécanique et IA.",
     stack: ["Avionique", "Systèmes embarqués", "Vision par ordinateur", "ESC", "Gestion d’équipe"],
