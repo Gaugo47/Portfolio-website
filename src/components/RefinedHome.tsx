@@ -102,7 +102,7 @@ const portfolioCopy = {
         [
           {
             text:
-              "En parallèle des cours, je dirige une équipe de cinq sur un projet d’interface interactive et je monte des partenariats pour le DeVinci Fablab. Et parce qu’",
+              "En parallèle des cours, j’ai dirigé une équipe de cinq sur un projet d’interface interactive au DeVinci Fablab. Et parce qu’",
             accent: false,
           },
           { text: "expliquer", accent: true },
@@ -481,7 +481,7 @@ const portfolioCopy = {
         [
           {
             text:
-              "Alongside my studies, I lead a team of five on an interactive interface project and build partnerships for the DeVinci Fablab. And because ",
+              "Alongside my studies, I led a team of five on an interactive interface project at the DeVinci Fablab. And because ",
             accent: false,
           },
           { text: "explaining", accent: true },
