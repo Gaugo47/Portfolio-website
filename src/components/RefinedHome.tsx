@@ -215,6 +215,17 @@ const portfolioCopy = {
         accent: "amber",
       },
       {
+        slug: "helicoptere-solidworks",
+        title: "Hélicoptère sur SolidWorks",
+        label: "Conception mécanique",
+        description:
+          "Maquette numérique d’un hélicoptère à deux places, conçue à quatre et à explorer en 3D.",
+        role: "Cockpit, train d’atterrissage et assemblage général.",
+        stack: ["SolidWorks", "Assemblage", "Modèle 3D"],
+        image: "/projects/helicoptere-ensemble.webp",
+        accent: "cyan",
+      },
+      {
         slug: "drone-naval",
         title: "Drone naval autonome",
         label: "Contrôle, en cours",
@@ -589,6 +600,17 @@ const portfolioCopy = {
         stack: ["Robotics", "Mechanics", "Prototyping"],
         image: "/projects/davinci-bot-motor-assembly.webp",
         accent: "amber",
+      },
+      {
+        slug: "helicoptere-solidworks",
+        title: "Helicopter in SolidWorks",
+        label: "Mechanical design",
+        description:
+          "Digital mock-up of a two-seat helicopter, designed by a team of four and explorable in 3D.",
+        role: "Cockpit, landing gear and general assembly.",
+        stack: ["SolidWorks", "Assembly", "3D model"],
+        image: "/projects/helicoptere-ensemble.webp",
+        accent: "cyan",
       },
       {
         slug: "drone-naval",

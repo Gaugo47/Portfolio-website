@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLeft, BarChart3, ExternalLink, Layers3 } from "lucide-react";
 import { MacbookScrollShowcase } from "@/components/MacbookScrollShowcase";
+import { ProjectModel3D } from "@/components/ProjectModel3D";
+import { ProjectRig3D } from "@/components/ProjectRig3D";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { getProjectDetail, projectDetails } from "@/data/projectDetails";
 import { assetPath } from "@/lib/assetPath";
@@ -142,7 +144,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           ) : null}
         </section>
 
-        {project.heroVariant === "macbook-scroll" ? null : project.heroImage ? (
+        {project.heroVariant === "macbook-scroll" ? null : project.model3d ? null : project.heroImage ? (
           <figure className="mt-10 overflow-hidden rounded-lg border border-white/10 bg-[#071016] shadow-[0_36px_110px_rgba(0,0,0,0.32)]">
             <img
               src={assetPath(project.heroImage)}
@@ -159,6 +161,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             </div>
           </div>
         )}
+
+        {project.model3d ? <ProjectModel3D {...project.model3d} /> : null}
+
+        {project.rig3d ? <ProjectRig3D {...project.rig3d} /> : null}
 
         {project.video ? (
           <section className="mt-10 overflow-hidden rounded-lg border border-white/10 bg-[#050b0f] shadow-[0_36px_110px_rgba(0,0,0,0.28)]">

@@ -1,5 +1,29 @@
 export type ProjectDetail = {
   slug: string;
+  rig3d?: {
+    src: string;
+    poster: string;
+    alt: string;
+    title: string;
+    description: string;
+  };
+  model3d?: {
+    inspirations: {
+      id: "racer" | "tigre";
+      name: string;
+      maker: string;
+      idea: string;
+      image: string;
+      alt: string;
+      credit: string;
+      creditUrl: string;
+    }[];
+    src: string;
+    poster: string;
+    alt: string;
+    title: string;
+    description: string;
+  };
   title: string;
   label: string;
   summary: string;
@@ -121,6 +145,14 @@ export const projectDetails: ProjectDetail[] = [
       "Projet d’ingénierie né d’une idée que je portais depuis longtemps : passer d’un concept mis en scène en 3D avec la lampe Blender à un vrai système motorisé de projection, soutenu par l’IFT.",
     heroImage: "/projects/projector-positioning-clean.webp",
     imageAlt: "Prototype de système motorisé de positionnement pour projecteur",
+    rig3d: {
+      src: "/projects/crealab.glb",
+      poster: "/projects/crealab-3d.webp",
+      alt: "Modèle 3D interactif du système motorisé, avec ses quatre axes",
+      title: "Pilote les quatre axes",
+      description:
+        "C’est la version 2, tirée de notre assemblage SolidWorks. Les curseurs reprennent ceux de l’interface de positionnement du projet.",
+    },
     support: {
       logo: "/projects/ift-logo.png",
       logoAlt: "Logo de l’Institute for Future Technologies de De Vinci Higher Education",
@@ -277,18 +309,18 @@ export const projectDetails: ProjectDetail[] = [
           {
             motor: "2x NEMA 17",
             previousRatio: "1:1",
-            ratio: "≈ 3.5:1",
+            ratio: "4:1",
             previousValue: 1,
-            value: 3.5,
-            detail: "Démultiplication ajoutée sur deux axes de rotation pour augmenter le couple disponible.",
+            value: 4,
+            detail: "Poulies de 20 et 80 dents : 4 tours moteur pour 1 tour, sur les deux rotations de la platine.",
           },
           {
             motor: "NEMA 23",
             previousRatio: "1:1",
-            ratio: "40:1",
+            ratio: "12:1",
             previousValue: 1,
-            value: 40,
-            detail: "Réduction cycloïdale : 40 tours moteur pour 1 tour en sortie du réducteur.",
+            value: 12,
+            detail: "Réducteur cycloïdal : 12 tours moteur pour 1 tour en sortie, sur la rotation principale.",
           },
         ],
       },
@@ -667,6 +699,96 @@ export const projectDetails: ProjectDetail[] = [
         caption: "Vitesse et angle",
         description:
           "Valeurs relevées sur la vidéo de simulation. L’aileron se redresse à chaque freinage à haute vitesse.",
+      },
+    ],
+  },
+  {
+    slug: "helicoptere-solidworks",
+    title: "Hélicoptère de combat",
+    label: "Conception mécanique",
+    summary:
+      "Maquette numérique d’un hélicoptère à deux places, conçue à quatre sur SolidWorks et inspirée du Racer d’Airbus et du Tigre.",
+    heroImage: "/projects/helicoptere-ensemble.webp",
+    imageAlt: "Hélicoptère modélisé sur SolidWorks, vu de trois quarts avant",
+    role:
+      "Cockpit, sièges, tableau de bord, vitrages et train d’atterrissage, puis assemblage général avec les pièces de l’équipe.",
+    stack: ["SolidWorks", "Modélisation de pièces", "Assemblage", "Travail en équipe"],
+    model3d: {
+      src: "/projects/helicoptere.glb",
+      poster: "/projects/helicoptere-origines.webp",
+      alt: "Modèle 3D interactif de l’hélicoptère",
+      title: "Deux appareils, un modèle",
+      description:
+        "Choisis une photo pour voir ce qu’elle a inspiré sur notre hélicoptère. Le modèle 3D vient directement de l’assemblage SolidWorks.",
+      inspirations: [
+        {
+          id: "racer",
+          name: "Racer",
+          maker: "Airbus Helicopters",
+          idea: "Les ailes et les hélices latérales",
+          image: "/projects/inspiration-racer.webp",
+          alt: "Le Racer d’Airbus Helicopters au sol, avec ses ailes en caisson et ses deux hélices latérales",
+          credit: "Racer, Vanessa.Meow, CC0",
+          creditUrl: "https://commons.wikimedia.org/wiki/File:Airbus_RACER_at_ILA_Berlin_2026.jpg",
+        },
+        {
+          id: "tigre",
+          name: "Tigre",
+          maker: "Airbus Helicopters",
+          idea: "Le cockpit en tandem",
+          image: "/projects/inspiration-tigre.webp",
+          alt: "Un Tigre de l’armée de Terre au sol, avec ses deux places l’une derrière l’autre",
+          credit: "Tigre, André Gerwing, CC BY-SA 4.0 (recadrée)",
+          creditUrl:
+            "https://commons.wikimedia.org/wiki/File:Eurocopter_EC_665_Tiger_HAP_2019-06-15_Andre_Gerwing_Collection_ID_007649.jpg",
+        },
+      ],
+    },
+    sections: [
+      {
+        title: "S’inspirer de l’existant",
+        body:
+          "Les ailes et les hélices latérales s’inspirent du Racer, le démonstrateur à grande vitesse d’Airbus Helicopters. Le cockpit reprend l’idée du Tigre : deux places en tandem, avec le pilote à l’avant.",
+      },
+      {
+        title: "Concevoir le cockpit",
+        body:
+          "Le cockpit reçoit deux sièges, un tableau de bord et cinq vitres. Chaque élément est une pièce à part, dessinée pour s’ajuster à la structure.",
+      },
+      {
+        title: "Se répartir, puis assembler",
+        body:
+          "J’ai pris l’avant et le train d’atterrissage, mes coéquipiers le rotor, les ailes, la queue et les équipements extérieurs. J’ai ensuite réuni nos 18 pièces dans l’assemblage général, soit 35 éléments à placer.",
+      },
+      {
+        title: "Penser au poids",
+        body:
+          "Nous avons fait une première étude de la tenue au poids, qui nous a orientés vers un matériau léger. Le projet reste une maquette numérique : rien n’a été fabriqué.",
+      },
+    ],
+    learnings: [
+      "Dessiner une pièce en pensant à celles qui viendront s’y fixer.",
+      "Réunir dans un même assemblage le travail de plusieurs personnes.",
+      "Tenir compte du poids dès le choix du matériau.",
+    ],
+    gallery: [
+      {
+        src: "/projects/helicoptere-cockpit.webp",
+        alt: "Vue rapprochée du cockpit, avec ses vitres et ses deux sièges",
+        caption: "Le cockpit",
+        description: "Deux places l’une derrière l’autre, derrière cinq vitres.",
+      },
+      {
+        src: "/projects/helicoptere-eclate.webp",
+        alt: "Vue éclatée de l’hélicoptère, pièces écartées les unes des autres",
+        caption: "Vue éclatée",
+        description: "Les pièces écartées, pour voir comment l’appareil se monte.",
+      },
+      {
+        src: "/projects/helicoptere-ma-part.webp",
+        alt: "Hélicoptère avec le cockpit et le train d’atterrissage en bleu, le reste en transparence",
+        caption: "Ma part",
+        description: "En bleu, ce que j’ai modélisé. Le reste vient de mes coéquipiers.",
       },
     ],
   },
