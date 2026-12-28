@@ -424,7 +424,7 @@ function After({ lang }: { lang: Lang }) {
                   <a href="https://hellonearly.com">{t("Voir hellonearly.com", "Visit hellonearly.com")}</a>
                 </p>
               </div>
-              <Pic name="nearly" alt={t("L’application Nearly sur un téléphone", "The Nearly app on a phone")} sizes={HALF} />
+              <Pic name="nearly-logo" alt={t("Logo de l’application Nearly : deux formes blanches qui dessinent un cœur entre elles", "Nearly app logo: two white shapes forming a heart between them")} sizes="280px" />
             </div>
             <div className="row">
               <Pic name="pitch" alt={t("Gauthier, debout près d’un écran, présente devant une salle de cours remplie", "Gauthier, standing by a screen, presenting to a full classroom")} sizes={HALF} />
