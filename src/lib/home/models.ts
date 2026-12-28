@@ -7,13 +7,19 @@ const MARGIN = "900px";
 /** Message affiché sur la scène : chargement, puis mode d’emploi, puis plus rien. */
 function hint(box: HTMLElement, signal: AbortSignal) {
   const line = box.querySelector("p");
+  const say = (text = "") => {
+    if (!line) return;
+    line.textContent = text;
+    line.hidden = !text;
+  };
   return {
+    say,
     ready: () => {
-      if (line) line.textContent = box.dataset.ready ?? "";
+      say(box.dataset.ready);
       box.addEventListener("pointerdown", () => line && (line.hidden = true), { signal });
     },
     failed: () => {
-      if (line) line.textContent = box.dataset.failed ?? "";
+      say(box.dataset.failed);
     },
   };
 }
@@ -49,15 +55,28 @@ export function crealab(signal: AbortSignal) {
         input.addEventListener("input", () => {
           viewer.setDemo(false);
           pose[input.name as RigAxis] = Number(input.value);
-          if (box.dataset.detail) viewer.setAxis(input.name as RigAxis);
-          viewer.setPose(pose);
+          if (box.dataset.detail && box.dataset.view !== "room") viewer.setAxis(input.name as RigAxis);
+          viewer.setPose(pose, input.name as RigAxis);
           show();
         }, { signal });
       }
       choice(all<HTMLButtonElement>("[data-v]"), signal, (button) => {
         viewer.setDemo(false);
-        const view = button.dataset.v;
+        const view = button.dataset.v ?? "home";
+        box.dataset.view = view;
         viewer.setAxis(null);
+        if (view === "room") {
+          viewer.setProjector(true);
+          viewer.setView("home");
+          message.say(box.dataset.loading);
+          viewer.setRoom(true, reducedMotion()).then(
+            () => box.dataset.view === "room" && message.say(box.dataset.room),
+            message.failed,
+          );
+          return;
+        }
+        message.say("");
+        void viewer.setRoom(false, false);
         viewer.setProjector(view === "projector");
         viewer.setView(view === "projector" ? "home" : (view as RigView));
       });

@@ -22,6 +22,8 @@ export function CrealabScene({ lang = "fr", detail }: SceneProps) {
         className="scene"
         data-detail={detail}
         data-ready={t("Faites-le tourner, ou réglez les axes", "Rotate it, or adjust the axes")}
+        data-loading={t("Chargement de la démo…", "Loading the demo…")}
+        data-room={t("Pointez l’interface au mur : il fait le geste, le rail obéit", "Point at the interface on the wall: he makes the gesture, the rail obeys")}
         data-failed={t("Le modèle 3D n’a pas pu se charger.", "The 3D model could not be loaded.")}
       >
         <p>{t("Chargement du modèle 3D…", "Loading the 3D model…")}</p>
@@ -30,17 +32,18 @@ export function CrealabScene({ lang = "fr", detail }: SceneProps) {
         <button type="button" data-v="home" aria-pressed="true">
           {t("Assemblé", "Assembled")}
         </button>
+        <button type="button" data-v="projector" aria-pressed="false">
+          {t("Avec le projecteur", "With the projector")}
+        </button>
         <button type="button" data-v="exploded" aria-pressed="false">
           {t("Éclaté", "Exploded")}
         </button>
         <button type="button" data-v="reducer" aria-pressed="false">
           {t("Réducteur", "Gearbox")}
         </button>
-        {detail && (
-          <button type="button" data-v="projector" aria-pressed="false">
-            {t("Avec le projecteur", "With the projector")}
-          </button>
-        )}
+        <button type="button" data-v="room" aria-pressed="false">
+          {t("Démo dans une pièce", "Demo in a room")}
+        </button>
       </div>
       <div className="ctl" id="ctl">
         {axes.map(([id, label, unit]) => (

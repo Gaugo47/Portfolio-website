@@ -1,18 +1,21 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { loadModel, pixelRatio } from "@/lib/loadModel";
+import { createProjector, LENS } from "@/lib/rigProjector";
 import { rigHome } from "@/lib/rigConfig";
 import type { RigAxis, RigPose, RigView } from "@/lib/rigConfig";
+import type { RigRoom } from "@/lib/rigRoom";
 
 export type RigViewerHandle = {
-  setPose: (pose: RigPose) => void;
+  setPose: (pose: RigPose, axis?: RigAxis) => void;
   setDemo: (on: boolean) => void;
   setAxis: (axis: RigAxis | null) => void;
   setView: (view: RigView) => void;
   setProjector: (on: boolean) => void;
+  /** Place le rail dans une pièce, avec quelqu’un qui commande l’interface projetée. */
+  setRoom: (on: boolean, still: boolean) => Promise<void>;
   resetCamera: () => void;
   dispose: () => void;
 };
@@ -62,6 +65,14 @@ const views: Record<RigView, { position: [number, number, number]; target: [numb
   home: { position: [4.9, 2.7, 6.6], target: [0, 0.2, 1.75] },
   exploded: { position: [11.4, 4.4, 7.4], target: [0, 0.25, 3.2] },
   reducer: { position: [4.3, 1.9, 5.7], target: [0, 0, 2.55] },
+};
+
+// Points que la caméra doit garder à l'écran dans la démo.
+const WIDE = [-0.84, 0.17, 0.46] as const;
+const NARROW = [-0.86, 0.16, 0.42] as const;
+const roomFrame: Record<"wide" | "narrow", Array<[number, number, number]>> = {
+  wide: [[-21, 2.5, 0], [15, 4, 34.5], [8, -23.5, 33], [15, 5, 0]],
+  narrow: [[-17, 2, 0], [15, 1, 0], [15, 1, 30], [9, -23.5, 33], [-6, -23, 6]],
 };
 
 // Dans la vue du réducteur, chaque rôle a sa couleur : entrée, disques, sortie.
@@ -117,21 +128,57 @@ export async function createRigViewer(
   canvas.style.touchAction = "pan-y";
 
   let goal: { position: THREE.Vector3; target: THREE.Vector3 } | undefined;
+  const pointer = new THREE.Vector2();
+  const caster = new THREE.Raycaster();
+  let pointing = false;
+  /** Partie de l'interface projetée qui se trouve sous la souris ou le doigt. */
+  const touched = (event: PointerEvent) => {
+    if (!inRoom || !room) return null;
+    const { left, top, width, height } = canvas.getBoundingClientRect();
+    pointer.set(((event.clientX - left) / width) * 2 - 1, 1 - ((event.clientY - top) / height) * 2);
+    caster.setFromCamera(pointer, camera);
+    return room.hit(caster.ray);
+  };
+  const hover = (event: PointerEvent) => {
+    if (event.buttons && !pointing) return;
+    const spot = touched(event);
+    if (spot) room!.hand.point(spot.x, spot.y);
+    if (inRoom) canvas.style.cursor = spot ? (spot.active ? "pointer" : "default") : "grab";
+  };
   // Comme pour l'autre modèle, la molette ne zoome qu'après un clic, pour laisser la page défiler.
-  const grab = () => {
+  const grab = (event: PointerEvent) => {
+    const spot = touched(event);
+    if (spot) {
+      // L'image est tenue par la main du personnage : la caméra ne bouge pas.
+      pointing = true;
+      controls.enabled = false;
+      canvas.setPointerCapture(event.pointerId);
+      room!.hand.point(spot.x, spot.y);
+      room!.hand.down();
+      return;
+    }
     goal = undefined;
     controls.enableZoom = true;
     canvas.style.cursor = "grabbing";
   };
   const release = () => {
+    if (pointing) {
+      pointing = false;
+      controls.enabled = true;
+      room?.hand.up();
+      return;
+    }
     canvas.style.cursor = "grab";
   };
   const leave = () => {
     controls.enableZoom = false;
     release();
   };
-  canvas.addEventListener("pointerdown", grab);
+  // En premier : la commande de caméra ne doit pas voir un appui destiné à l'interface.
+  canvas.addEventListener("pointerdown", grab, { capture: true });
+  canvas.addEventListener("pointermove", hover);
   canvas.addEventListener("pointerup", release);
+  canvas.addEventListener("pointercancel", release);
   canvas.addEventListener("pointerleave", leave);
 
   const gltf = await new GLTFLoader().parseAsync(await loadModel(url), "");
@@ -170,17 +217,7 @@ export async function createRigViewer(
     ([id, color]) => [id, new THREE.MeshStandardMaterial({ color, metalness: 0.2, roughness: 0.5, side: THREE.DoubleSide })] as const,
   );
 
-  // Volume simplifié : le projecteur ne fait pas partie de l'assemblage SolidWorks.
-  const projector = new THREE.Group();
-  const shell = new THREE.MeshStandardMaterial({ color: 0x4a4744, metalness: 0.5, roughness: 0.45 });
-  const lens = new THREE.MeshStandardMaterial({ color: 0x0c0d10, metalness: 0.4, roughness: 0.25 });
-  const glow = new THREE.MeshBasicMaterial({ color: 0xcfeaff });
-  const body = new THREE.Mesh(new RoundedBoxGeometry(2.3, 2.9, 1, 4, 0.09), shell);
-  body.position.z = 0.95;
-  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.35, 48), lens);
-  barrel.position.set(0.45, -1.55, 0.98);
-  const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.02, 48), glow);
-  glass.position.set(0.45, -1.735, 0.98);
+  const { group: projector, dispose: disposeProjector } = createProjector();
   const reach = 9;
   const [w, h] = [2.9, 1.65];
   const beamGeometry = new THREE.BufferGeometry();
@@ -192,8 +229,8 @@ export async function createRigViewer(
   beamGeometry.setIndex([0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7]);
   const beamMaterial = new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending });
   const beam = new THREE.Mesh(beamGeometry, beamMaterial);
-  beam.position.copy(glass.position);
-  projector.add(body, barrel, glass, beam);
+  beam.position.copy(LENS);
+  projector.add(beam);
   projector.visible = false;
   roll.add(projector);
 
@@ -214,6 +251,12 @@ export async function createRigViewer(
   let railX = RAIL_CENTER;
   let framed = false;
 
+  // La démo dans la pièce, chargée seulement si on la demande
+  let room: RigRoom | undefined;
+  let inRoom = false;
+  let wantsRoom = false;
+  const limits = { near: controls.minDistance, far: controls.maxDistance };
+
   const paint = () => {
     for (const part of parts) {
       const inReducer = reducerParts.includes(part.name);
@@ -222,10 +265,38 @@ export async function createRigViewer(
       if (view === "reducer") part.mesh.material = reducerTints.find(([id]) => matches(part.name, id))?.[1] ?? part.base;
       else part.mesh.material = !axis ? part.base : lit ? tints[axis] : ghost;
     }
-    projector.visible = wantsProjector && view === "home";
+    projector.visible = inRoom || (wantsProjector && view === "home");
+    beam.visible = !inRoom;
+  };
+
+  /** Cadre la pièce au plus près, quelle que soit la forme de l’écran. */
+  const roomCamera = () => {
+    const narrow = camera.aspect < 1.25;
+    const direction = new THREE.Vector3(...(narrow ? NARROW : WIDE)).normalize();
+    const probe = camera.clone();
+    const at = new THREE.Vector3(-2, -9, 13);
+    let distance = 60;
+    const frame = narrow ? roomFrame.narrow : roomFrame.wide;
+    for (let i = 0; i < 24; i++) {
+      probe.position.copy(direction).multiplyScalar(distance).add(at);
+      probe.lookAt(at);
+      probe.updateMatrixWorld();
+      const seen = new THREE.Box2();
+      for (const point of frame) {
+        const { x, y } = new THREE.Vector3(...point).project(probe);
+        seen.expandByPoint(new THREE.Vector2(x, y));
+      }
+      const middle = seen.getCenter(new THREE.Vector2());
+      const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * distance;
+      at.add(new THREE.Vector3(middle.x * half * camera.aspect, middle.y * half, 0).applyQuaternion(probe.quaternion));
+      const extent = seen.getSize(new THREE.Vector2());
+      distance *= Math.max(extent.x, extent.y) / 2 / 0.95;
+    }
+    return { target: at, position: direction.multiplyScalar(distance).add(at) };
   };
 
   const cameraFor = () => {
+    if (inRoom) return roomCamera();
     const { position, target: look } = views[view];
     const fit = Math.min(Math.max(1, 1.5 / camera.aspect), 2) * (wantsProjector && view === "home" ? 1.6 : 1);
     const at = new THREE.Vector3(...look).add(new THREE.Vector3(railX, 0, 0));
@@ -243,7 +314,7 @@ export async function createRigViewer(
       const start = cameraFor();
       camera.position.copy(start.position);
       controls.target.copy(start.target);
-    }
+    } else if (inRoom) goal = cameraFor();
   };
 
   const spin = new THREE.Matrix4();
@@ -253,7 +324,8 @@ export async function createRigViewer(
 
   const applyPose = (delta: number) => {
     const ease = 1 - Math.exp(-delta * 5);
-    for (const name of Object.keys(pose) as RigAxis[]) pose[name] += (target[name] - pose[name]) * ease;
+    if (inRoom && room) Object.assign(pose, room.update(delta));
+    else for (const name of Object.keys(pose) as RigAxis[]) pose[name] += (target[name] - pose[name]) * ease;
     explode += ((view === "home" ? 0 : 1) - explode) * ease;
     if (view === "reducer") extra += delta * 0.16;
     else extra += (Math.round(extra / (2 * Math.PI)) * 2 * Math.PI - extra) * ease;
@@ -290,6 +362,12 @@ export async function createRigViewer(
     }
 
     // La caméra suit le chariot le long du rail.
+    if (inRoom && room) {
+      railX = nextX;
+      gltf.scene.updateMatrixWorld(true);
+      room.light(roll, LENS);
+      return;
+    }
     const follow = (nextX - railX) * (1 - Math.exp(-delta * 3));
     railX += follow;
     camera.position.x += follow;
@@ -306,7 +384,13 @@ export async function createRigViewer(
     const now = performance.now();
     const delta = Math.min((now - last) / 1000, 0.05);
     last = now;
-    if (demo) {
+    if (inRoom && room) {
+      sincePose += delta;
+      if (sincePose > 0.08) {
+        sincePose = 0;
+        onPose({ ...pose });
+      }
+    } else if (demo) {
       demoTime += delta;
       target.rail = 100 + 55 * Math.sin(demoTime * 0.45);
       target.principal = 38 * Math.sin(demoTime * 0.7);
@@ -349,8 +433,9 @@ export async function createRigViewer(
   start();
 
   return {
-    setPose: (next) => {
-      Object.assign(target, next);
+    setPose: (next, moved) => {
+      if (inRoom && room) room.send(next, moved);
+      else Object.assign(target, next);
     },
     setDemo: (on) => {
       demo = on;
@@ -370,6 +455,46 @@ export async function createRigViewer(
       paint();
       goal = cameraFor();
     },
+    setRoom: async (on, still) => {
+      wantsRoom = on;
+      if (on && !room) {
+        const made = await import("@/lib/rigRoom").then(({ createRigRoom }) => createRigRoom(still));
+        if (disposed || room) return made.dispose();
+        room = made;
+        gltf.scene.traverse((child) => {
+          if (child instanceof THREE.Mesh) child.castShadow = true;
+        });
+        beam.castShadow = false;
+      }
+      if (inRoom === wantsRoom || !room) return;
+      inRoom = wantsRoom;
+      if (inRoom) scene.add(room.group);
+      else {
+        scene.remove(room.group);
+        Object.assign(target, rigHome);
+      }
+      renderer.shadowMap.enabled = inRoom;
+      renderer.shadowMap.type = THREE.PCFShadowMap;
+      scene.environmentIntensity = inRoom ? 0.42 : 0.8;
+      key.visible = rim.visible = !inRoom;
+      camera.near = inRoom ? 1 : 0.05;
+      camera.far = inRoom ? 260 : 120;
+      camera.updateProjectionMatrix();
+      controls.minDistance = inRoom ? 20 : limits.near;
+      controls.maxDistance = inRoom ? 150 : limits.far;
+      controls.minAzimuthAngle = inRoom ? -1.5 : -Infinity;
+      controls.maxAzimuthAngle = inRoom ? -0.15 : Infinity;
+      controls.maxPolarAngle = inRoom ? 1.62 : Math.PI;
+      scene.traverse((child) => {
+        if (child instanceof THREE.Mesh) for (const material of [child.material].flat()) material.needsUpdate = true;
+      });
+      paint();
+      // Changement de décor : la caméra saute, elle ne traverse pas les murs.
+      const { position, target: look } = cameraFor();
+      camera.position.copy(position);
+      controls.target.copy(look);
+      goal = undefined;
+    },
     resetCamera: () => {
       goal = cameraFor();
     },
@@ -378,7 +503,11 @@ export async function createRigViewer(
       cancelAnimationFrame(frame);
       resizeObserver.disconnect();
       visibility.disconnect();
-      canvas.removeEventListener("pointerdown", grab);
+      canvas.removeEventListener("pointerdown", grab, { capture: true });
+      canvas.removeEventListener("pointermove", hover);
+      canvas.removeEventListener("pointercancel", release);
+      room?.dispose();
+      disposeProjector();
       canvas.removeEventListener("pointerup", release);
       canvas.removeEventListener("pointerleave", leave);
       controls.dispose();
@@ -386,8 +515,8 @@ export async function createRigViewer(
         mesh.geometry.dispose();
         base.dispose();
       }
-      for (const item of [body, barrel, glass, beam]) item.geometry.dispose();
-      for (const material of [ghost, shell, lens, glow, beamMaterial, ...Object.values(tints), ...reducerTints.map(([, material]) => material)]) material.dispose();
+      beamGeometry.dispose();
+      for (const material of [ghost, beamMaterial, ...Object.values(tints), ...reducerTints.map(([, material]) => material)]) material.dispose();
       environment.dispose();
       pmrem.dispose();
       renderer.dispose();
