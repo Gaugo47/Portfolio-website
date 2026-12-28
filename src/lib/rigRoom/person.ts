@@ -22,7 +22,7 @@ export async function createPerson() {
       meshes.push(child);
       // Quand il se penche, le jean ne doit pas traverser le tee-shirt
       const material = child.material as THREE.MeshStandardMaterial;
-      if (material.name === "jean") Object.assign(material, { polygonOffset: true, polygonOffsetFactor: 6, polygonOffsetUnits: 200 });
+      if (material.name === "tee-shirt") Object.assign(material, { polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -100 });
     }
   });
   root.updateMatrixWorld(true);
