@@ -401,9 +401,24 @@ function After({ lang }: { lang: Lang }) {
   const t = translator(lang);
   return (
     <>
-      <div className="band" id="archange">
+      <div className="band">
         <div className="in">
-          <Year year="2026" title={t("Je crée Archange, mon studio", "I create Archange, my studio")}>
+          <Year year="2026" title={t("Un outil pour Pian Entreprise", "A tool for Pian Entreprise")}>
+            <div className="row">
+              <Pic name="auto-doe-interface" alt={t("Interface du générateur de dossiers", "Interface of the report generator")} sizes={HALF} />
+              <div>
+                <h3>{t("Les dossiers de chantier, en PDF", "Construction files, as PDFs")}</h3>
+                <p>
+                  {t(
+                    "En bureau d’étude, je vois une tâche répétitive : les dossiers de fin de chantier. J’en fais un logiciel interne qui les produit en PDF.",
+                    "In the design office, I notice a repetitive task: the files handed over at the end of a construction site. I turn it into an internal tool that produces them as PDFs.",
+                  )}
+                </p>
+                <a href={projectPath("generateur-doe", lang)}>{t("Voir le générateur", "See the generator")}</a>
+              </div>
+            </div>
+
+            <h2 className="next" id="archange">{t("Je crée Archange, mon studio", "I create Archange, my studio")}</h2>
             <p>
               {t(
                 "Archange est l’entreprise avec laquelle je produis mes propres applications. Elle me sert aussi à créer et à entretenir des sites internet pour des clients.",
@@ -439,19 +454,6 @@ function After({ lang }: { lang: Lang }) {
                 <a href="https://www.linkedin.com/posts/antoinepradoura_entrepreneuriat-learningbydoing-dvhe-ugcPost-7512433116972781569-qjom/">
                   {t("Voir la publication sur LinkedIn", "See the LinkedIn post")}
                 </a>
-              </div>
-            </div>
-            <div className="row">
-              <Pic name="auto-doe-interface" alt={t("Interface du générateur de dossiers", "Interface of the report generator")} sizes={HALF} />
-              <div>
-                <h3>{t("Un outil pour Pian Entreprise", "A tool for Pian Entreprise")}</h3>
-                <p>
-                  {t(
-                    "En bureau d’étude, je vois une tâche répétitive : les dossiers de fin de chantier. J’en fais un logiciel interne qui les produit en PDF.",
-                    "In the design office, I notice a repetitive task: the files handed over at the end of a construction site. I turn it into an internal tool that produces them as PDFs.",
-                  )}
-                </p>
-                <a href={projectPath("generateur-doe", lang)}>{t("Voir le générateur", "See the generator")}</a>
               </div>
             </div>
           </Year>
