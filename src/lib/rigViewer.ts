@@ -3,6 +3,7 @@ import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { loadModel, pixelRatio } from "@/lib/loadModel";
 import { rigHome } from "@/lib/rigConfig";
 import type { RigAxis, RigPose, RigView } from "@/lib/rigConfig";
 
@@ -88,7 +89,7 @@ export async function createRigViewer(
   onPose: (pose: RigPose) => void,
 ): Promise<RigViewerHandle> {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(pixelRatio());
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
   const canvas = renderer.domElement;
@@ -133,7 +134,7 @@ export async function createRigViewer(
   canvas.addEventListener("pointerup", release);
   canvas.addEventListener("pointerleave", leave);
 
-  const gltf = await new GLTFLoader().loadAsync(url);
+  const gltf = await new GLTFLoader().parseAsync(await loadModel(url), "");
   scene.add(gltf.scene);
   const group = (name: string) => gltf.scene.getObjectByName(name) as THREE.Object3D;
   const carriage = group("chariot");

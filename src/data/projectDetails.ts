@@ -1,34 +1,11 @@
 export type ProjectDetail = {
   slug: string;
-  rig3d?: {
-    src: string;
-    poster: string;
-    alt: string;
-    title: string;
-    description: string;
-  };
-  model3d?: {
-    inspirations: {
-      id: "racer" | "tigre";
-      name: string;
-      maker: string;
-      idea: string;
-      image: string;
-      alt: string;
-      credit: string;
-      creditUrl: string;
-    }[];
-    src: string;
-    poster: string;
-    alt: string;
-    title: string;
-    description: string;
-  };
+  /** Modèle 3D à afficher sur la page */
+  scene?: "crealab" | "helicoptere";
   title: string;
   label: string;
   summary: string;
   heroImage?: string;
-  heroVariant?: "macbook-scroll";
   imageAlt?: string;
   support?: {
     logo: string;
@@ -139,22 +116,15 @@ export type ProjectDetail = {
 export const projectDetails: ProjectDetail[] = [
   {
     slug: "systeme-motorise-projection",
-    title: "Créalab Augmenté - système motorisé de projection",
+    title: "Créalab Augmenté",
     label: "Prototype mécatronique & interface IA",
     summary:
       "Projet d’ingénierie né d’une idée que je portais depuis longtemps : passer d’un concept mis en scène en 3D avec la lampe Blender à un vrai système motorisé de projection, soutenu par l’IFT.",
-    heroImage: "/projects/projector-positioning-clean.webp",
+    heroImage: "projector-positioning-clean",
     imageAlt: "Prototype de système motorisé de positionnement pour projecteur",
-    rig3d: {
-      src: "/projects/crealab.glb",
-      poster: "/projects/crealab-3d.webp",
-      alt: "Modèle 3D interactif du système motorisé, avec ses quatre axes",
-      title: "Pilote les quatre axes",
-      description:
-        "C’est la version 2, tirée de notre assemblage SolidWorks. Les curseurs reprennent ceux de l’interface de positionnement du projet.",
-    },
+    scene: "crealab",
     support: {
-      logo: "/projects/ift-logo.png",
+      logo: "ift-logo",
       logoAlt: "Logo de l’Institute for Future Technologies de De Vinci Higher Education",
       eyebrow: "Soutien institutionnel",
       title: "Projet soutenu par l’IFT",
@@ -171,7 +141,7 @@ export const projectDetails: ProjectDetail[] = [
         "La première version du projet Créalab Augmenté reposait déjà sur un déplacement sur rail et un ensemble motorisé capable d’orienter le projecteur. Cette V1 m’a servi de base concrète pour observer les limites mécaniques du système : masse importante, encombrement, câblage exposé, équilibre du bras et intégration encore difficile dans l’espace. Elle a ensuite guidé la conception d’une version plus légère, mieux équilibrée et plus simple à maintenir.",
       media: [
         {
-          src: "/projects/crealab-v1-rail-prototype.webp",
+          src: "crealab-v1-rail-prototype",
           alt: "Version 1 du système Créalab Augmenté montée sur rail",
           caption: "V1 sur rail",
           description:
@@ -179,8 +149,8 @@ export const projectDetails: ProjectDetail[] = [
         },
         {
           type: "video",
-          src: "/projects/crealab-v1-motion-test.mp4",
-          poster: "/projects/crealab-v1-motion-test-poster.webp",
+          src: "crealab-v1-motion-test",
+          poster: "crealab-v1-motion-test-poster",
           alt: "Vidéo de test de mouvement de la version 1 du système Créalab Augmenté",
           caption: "Test de mouvement",
           description:
@@ -188,8 +158,8 @@ export const projectDetails: ProjectDetail[] = [
         },
         {
           type: "video",
-          src: "/projects/crealab-v1-rail-demo.mp4",
-          poster: "/projects/crealab-v1-rail-demo-poster.webp",
+          src: "crealab-v1-rail-demo",
+          poster: "crealab-v1-rail-demo-poster",
           alt: "Vidéo de démonstration de la version 1 du système Créalab Augmenté sur rail",
           caption: "Démonstration sur rail",
           description:
@@ -248,35 +218,35 @@ export const projectDetails: ProjectDetail[] = [
       title: "Version 2 : moins de masse, meilleur équilibre.",
       media: [
         {
-          src: "/projects/crealab-v2-installed-side.webp",
+          src: "crealab-v2-installed-side",
           alt: "Version 2 du système Créalab Augmenté installée sur le rail avec le projecteur monté",
           caption: "V2 installée sur rail",
           description:
             "Prototype physique de la version 2 : structure plus compacte, projecteur monté et ensemble motorisé rapproché du rail.",
         },
         {
-          src: "/projects/crealab-v2-solidworks-side.webp",
+          src: "crealab-v2-solidworks-side",
           alt: "Vue de profil SolidWorks de la version 2 du système Créalab Augmenté",
           caption: "Vue CAO de profil",
           description:
             "Modèle SolidWorks utilisé pour vérifier l’encombrement, le positionnement du bras et l’angle de projection.",
         },
         {
-          src: "/projects/crealab-v2-solidworks-front.webp",
+          src: "crealab-v2-solidworks-front",
           alt: "Vue de face SolidWorks de la version 2 du système Créalab Augmenté",
           caption: "Vue CAO de face",
           description:
             "Vue de face de la transmission et des supports, pensée pour améliorer l’équilibre et la maintenance du système.",
         },
         {
-          src: "/projects/crealab-v2-solidworks-assembly.webp",
+          src: "crealab-v2-solidworks-assembly",
           alt: "Vue d’ensemble SolidWorks de la version 2 du système Créalab Augmenté sur rail",
           caption: "Vue CAO d’ensemble",
           description:
             "Vue globale de l’assemblage V2 sur rail, utile pour visualiser la liaison entre le chariot, les bras, la platine projecteur et les axes motorisés.",
         },
         {
-          src: "/projects/crealab-v2-installed-front.webp",
+          src: "crealab-v2-installed-front",
           alt: "Version 2 du système Créalab Augmenté avec projecteur monté vue de face",
           caption: "Prototype V2 finalisé",
           description:
@@ -291,7 +261,7 @@ export const projectDetails: ProjectDetail[] = [
         afterValue: "≈ 4,8 kg",
         beforeKg: 10,
         afterKg: 4.8,
-        reductionLabel: "-52% masse",
+        reductionLabel: "52 % de masse en moins",
       },
       centerOfGravity: {
         label: "Centre de gravité",
@@ -300,7 +270,7 @@ export const projectDetails: ProjectDetail[] = [
       },
       cost: {
         label: "Coût structure",
-        value: "÷6",
+        value: "÷ 6",
         detail: "Prix de la structure divisé par 6, hors moteur, électronique et rail.",
       },
       drivetrain: {
@@ -327,7 +297,7 @@ export const projectDetails: ProjectDetail[] = [
     },
     gallery: [
       {
-        src: "/projects/crealab-v1-rail-prototype.webp",
+        src: "crealab-v1-rail-prototype",
         alt: "Version 1 du système Créalab Augmenté montée sur rail",
         caption: "Version 1 sur rail",
         description:
@@ -335,8 +305,8 @@ export const projectDetails: ProjectDetail[] = [
       },
       {
         type: "video",
-        src: "/projects/crealab-v1-motion-test.mp4",
-        poster: "/projects/crealab-v1-motion-test-poster.webp",
+        src: "crealab-v1-motion-test",
+        poster: "crealab-v1-motion-test-poster",
         alt: "Vidéo de test de mouvement de la version 1 du système Créalab Augmenté",
         caption: "V1 - test de mouvement",
         description:
@@ -344,8 +314,8 @@ export const projectDetails: ProjectDetail[] = [
       },
       {
         type: "video",
-        src: "/projects/crealab-v1-rail-demo.mp4",
-        poster: "/projects/crealab-v1-rail-demo-poster.webp",
+        src: "crealab-v1-rail-demo",
+        poster: "crealab-v1-rail-demo-poster",
         alt: "Vidéo de démonstration de la version 1 du système Créalab Augmenté sur rail",
         caption: "V1 - démonstration sur rail",
         description:
@@ -353,7 +323,7 @@ export const projectDetails: ProjectDetail[] = [
       },
       {
         fit: "contain",
-        src: "/projects/crealab-home.webp",
+        src: "crealab-home",
         alt: "Écran d’accueil de l’interface Créalab Augmenté",
         caption: "Accueil modulaire",
         description:
@@ -361,7 +331,7 @@ export const projectDetails: ProjectDetail[] = [
       },
       {
         fit: "contain",
-        src: "/projects/crealab-positioning.webp",
+        src: "crealab-positioning",
         alt: "Interface de positionnement du projecteur motorisé Créalab",
         caption: "Contrôle de position",
         description:
@@ -369,7 +339,7 @@ export const projectDetails: ProjectDetail[] = [
       },
       {
         fit: "contain",
-        src: "/projects/crealab-pattern.webp",
+        src: "crealab-pattern",
         alt: "Visionneuse 3D de patrons STL dans l’interface Créalab",
         caption: "Patrons & visualisation STL",
         description:
@@ -377,7 +347,7 @@ export const projectDetails: ProjectDetail[] = [
       },
       {
         fit: "contain",
-        src: "/projects/crealab-tutorials.webp",
+        src: "crealab-tutorials",
         alt: "Page tutoriels avec vidéo intégrée dans l’interface Créalab",
         caption: "Tutoriels machine",
         description:
@@ -385,7 +355,7 @@ export const projectDetails: ProjectDetail[] = [
       },
       {
         fit: "contain",
-        src: "/projects/crealab-ai-video.webp",
+        src: "crealab-ai-video",
         alt: "Réponse IA Créalab affichant une vidéo YouTube pertinente",
         caption: "Tool calling IA",
         description:
@@ -395,11 +365,11 @@ export const projectDetails: ProjectDetail[] = [
   },
   {
     slug: "robot-dog-davinci-bot",
-    title: "Robot Dog / DaVinci Bot",
+    title: "DaVinci Bot, un chien robot",
     label: "Stage robotique, électronique & prototypage",
     summary:
       "Stage au sein de l’association DaVinci Bot autour d’un chien robot open source, pensé comme vitrine technologique et plateforme de formation pour les élèves de l’ESILV.",
-    heroImage: "/projects/davinci-bot-motor-assembly.webp",
+    heroImage: "davinci-bot-motor-assembly",
     imageAlt: "Assemblage moteur et structure imprimée en 3D pour le robot quadrupède DaVinci Bot",
     role:
       "État de l’art, réduction des coûts, étude des ESC, soudure de connecteurs, assemblage d’une patte, premiers tests et recherche sur Isaac Sim / Isaac Lab.",
@@ -433,8 +403,8 @@ export const projectDetails: ProjectDetail[] = [
       "Découvrir une approche complète mêlant électronique, mécanique, IA et travail d’équipe.",
     ],
     video: {
-      src: "/projects/davinci-bot-prototype-demo-web.mp4",
-      poster: "/projects/davinci-bot-motor-assembly.webp",
+      src: "davinci-bot-prototype-demo-web",
+      poster: "davinci-bot-motor-assembly",
       caption: "Démonstration vidéo",
       description:
         "Vidéo du prototype et des essais réalisés autour de la patte motorisée du chien robot.",
@@ -462,7 +432,7 @@ export const projectDetails: ProjectDetail[] = [
     },
     gallery: [
       {
-        src: "/projects/davinci-bot-motor-assembly.webp",
+        src: "davinci-bot-motor-assembly",
         alt: "Moteur et structure de patte imprimée en 3D du chien robot DaVinci Bot",
         caption: "Assemblage moteur",
         description:
@@ -476,7 +446,7 @@ export const projectDetails: ProjectDetail[] = [
     label: "Stage DaVinci Bot - partage d’écran & Raspberry Pi",
     summary:
       "Projet réalisé pendant mon stage chez DaVinci Bot pour permettre aux membres de l’association de partager facilement l’écran d’un PC vers une télévision reliée à une Raspberry Pi 4, afin de faciliter les formations.",
-    heroImage: "/projects/smart-screen-raspberry-stand.webp",
+    heroImage: "smart-screen-raspberry-stand",
     imageAlt: "Raspberry Pi 4 dans son support imprimé en 3D pour le projet Smart Screen",
     role:
       "Développement d’une plateforme web de partage d’écran, apprentissage des bases réseau, intégration WebSocket/WebRTC, modélisation SolidWorks d’un support Raspberry Pi et automatisation du lancement sur la carte.",
@@ -522,21 +492,21 @@ export const projectDetails: ProjectDetail[] = [
     ],
     gallery: [
       {
-        src: "/projects/smart-screen-raspberry-stand.webp",
+        src: "smart-screen-raspberry-stand",
         alt: "Raspberry Pi 4 avec support imprimé en 3D pour Smart Screen",
         caption: "Support Raspberry Pi",
         description:
           "Prototype du support imprimé en 3D, conçu pour maintenir la Raspberry Pi 4 de manière simple et modulaire.",
       },
       {
-        src: "/projects/smart-screen-installed-tv.webp",
+        src: "smart-screen-installed-tv",
         alt: "Raspberry Pi 4 installée à l’arrière d’une télévision",
         caption: "Installation sur la télévision",
         description:
           "La Raspberry Pi est clipsée à l’arrière de l’écran pour servir de point de réception du partage d’écran.",
       },
       {
-        src: "/projects/smart-screen-stand-back.webp",
+        src: "smart-screen-stand-back",
         alt: "Vue arrière du support imprimé en 3D pour Raspberry Pi 4",
         caption: "Conception du support",
         description:
@@ -576,8 +546,7 @@ export const projectDetails: ProjectDetail[] = [
     label: "Automatisation",
     summary:
       "Outil interne développé pour Pian Entreprise, qui automatise la production des dossiers des ouvrages exécutés (DOE) remis en fin de chantier.",
-    heroImage: "/projects/auto-doe-interface.webp",
-    heroVariant: "macbook-scroll",
+    heroImage: "auto-doe-interface",
     imageAlt: "Interface du générateur automatique de DOE avec catalogue de matériaux et génération PDF",
     role: "Conception de l’outil, catalogue de matériaux et de clients, génération du dossier en PDF.",
     stack: ["Python", "Automatisation", "Données", "Interface"],
@@ -605,7 +574,7 @@ export const projectDetails: ProjectDetail[] = [
     label: "Proteus DeVinci - avionique & vision embarquée",
     summary:
       "Conception d’un drone autonome d’interception, destiné à contrer des drones hostiles, au sein de l’association étudiante de défense Proteus DeVinci. Le projet est en cours.",
-    heroImage: "/projects/nemesis-drone.webp",
+    heroImage: "nemesis-drone",
     imageAlt: "Drone Nemesis dans sa mallette, avec le schéma de sa chaîne avionique : caméra, calcul embarqué, contrôleur de vol, moteurs et alimentation",
     role:
       "Chef du pôle avionique : définition des besoins, coordination des choix techniques, organisation du pôle et lien avec les équipes mécanique et IA.",
@@ -644,7 +613,7 @@ export const projectDetails: ProjectDetail[] = [
     label: "Ingénierie système & simulation",
     summary:
       "Modélisation d’un aileron arrière inspiré de la Ford GT, qui se déploie seul à haute vitesse et se redresse au freinage pour servir d’aérofrein.",
-    heroImage: "/projects/aileron-actif-etats.webp",
+    heroImage: "aileron-actif-etats",
     imageAlt: "Trois états de l’aileron simulé : replié, déployé à 15 degrés, aérofrein à 45 degrés",
     role:
       "Analyse fonctionnelle, écriture des exigences, machine à états, régulation de l’angle et visualisation 3D.",
@@ -677,15 +646,15 @@ export const projectDetails: ProjectDetail[] = [
       "Rendre une simulation lisible grâce à une vue 3D animée.",
     ],
     video: {
-      src: "/projects/aileron-actif-simulation.mp4",
-      poster: "/projects/aileron-actif-simulation-poster.webp",
+      src: "aileron-actif-simulation",
+      poster: "aileron-actif-simulation-poster",
       caption: "Simulation en direct",
       description:
         "À gauche, le modèle Simulink et ses commandes. À droite, la vue 3D générée sous MATLAB.",
     },
     gallery: [
       {
-        src: "/projects/aileron-actif-simulink.webp",
+        src: "aileron-actif-simulink",
         fit: "contain",
         alt: "Schéma Simulink de l’aileron actif",
         caption: "Modèle Simulink",
@@ -693,7 +662,7 @@ export const projectDetails: ProjectDetail[] = [
           "De gauche à droite : les pédales, la machine à états, la boucle de régulation et la vue 3D.",
       },
       {
-        src: "/projects/aileron-actif-courbes.webp",
+        src: "aileron-actif-courbes",
         fit: "contain",
         alt: "Courbes de la vitesse simulée et de l’angle de l’aileron",
         caption: "Vitesse et angle",
@@ -707,48 +676,18 @@ export const projectDetails: ProjectDetail[] = [
     title: "Hélicoptère de combat",
     label: "Conception mécanique",
     summary:
-      "Maquette numérique d’un hélicoptère à deux places, conçue à quatre sur SolidWorks et inspirée du Racer d’Airbus et du Tigre.",
-    heroImage: "/projects/helicoptere-ensemble.webp",
+      "Maquette numérique d’un hélicoptère à deux places, conçue à quatre sur SolidWorks. Elle s’inspire de quatre appareils : le Racer et le Tigre d’Airbus, le S-97 Raider et le Raider X de Sikorsky.",
+    heroImage: "helicoptere-ensemble",
     imageAlt: "Hélicoptère modélisé sur SolidWorks, vu de trois quarts avant",
     role:
       "Cockpit, sièges, tableau de bord, vitrages et train d’atterrissage, puis assemblage général avec les pièces de l’équipe.",
     stack: ["SolidWorks", "Modélisation de pièces", "Assemblage", "Travail en équipe"],
-    model3d: {
-      src: "/projects/helicoptere.glb",
-      poster: "/projects/helicoptere-origines.webp",
-      alt: "Modèle 3D interactif de l’hélicoptère",
-      title: "Deux appareils, un modèle",
-      description:
-        "Choisis une photo pour voir ce qu’elle a inspiré sur notre hélicoptère. Le modèle 3D vient directement de l’assemblage SolidWorks.",
-      inspirations: [
-        {
-          id: "racer",
-          name: "Racer",
-          maker: "Airbus Helicopters",
-          idea: "Les ailes et les hélices latérales",
-          image: "/projects/inspiration-racer.webp",
-          alt: "Le Racer d’Airbus Helicopters au sol, avec ses ailes en caisson et ses deux hélices latérales",
-          credit: "Racer, Vanessa.Meow, CC0",
-          creditUrl: "https://commons.wikimedia.org/wiki/File:Airbus_RACER_at_ILA_Berlin_2026.jpg",
-        },
-        {
-          id: "tigre",
-          name: "Tigre",
-          maker: "Airbus Helicopters",
-          idea: "Le cockpit en tandem",
-          image: "/projects/inspiration-tigre.webp",
-          alt: "Un Tigre de l’armée de Terre au sol, avec ses deux places l’une derrière l’autre",
-          credit: "Tigre, André Gerwing, CC BY-SA 4.0 (recadrée)",
-          creditUrl:
-            "https://commons.wikimedia.org/wiki/File:Eurocopter_EC_665_Tiger_HAP_2019-06-15_Andre_Gerwing_Collection_ID_007649.jpg",
-        },
-      ],
-    },
+    scene: "helicoptere",
     sections: [
       {
         title: "S’inspirer de l’existant",
         body:
-          "Les ailes et les hélices latérales s’inspirent du Racer, le démonstrateur à grande vitesse d’Airbus Helicopters. Le cockpit reprend l’idée du Tigre : deux places en tandem, avec le pilote à l’avant.",
+          "Les ailes et les hélices latérales s’inspirent du Racer, le démonstrateur à grande vitesse d’Airbus Helicopters. Le cockpit reprend l’idée du Tigre : deux places en tandem, avec le pilote à l’avant. Nous avons aussi regardé le S-97 Raider et le Raider X de Sikorsky, qui gagnent en vitesse grâce à une hélice propulsive.",
       },
       {
         title: "Concevoir le cockpit",
@@ -773,19 +712,19 @@ export const projectDetails: ProjectDetail[] = [
     ],
     gallery: [
       {
-        src: "/projects/helicoptere-cockpit.webp",
+        src: "helicoptere-cockpit",
         alt: "Vue rapprochée du cockpit, avec ses vitres et ses deux sièges",
         caption: "Le cockpit",
         description: "Deux places l’une derrière l’autre, derrière cinq vitres.",
       },
       {
-        src: "/projects/helicoptere-eclate.webp",
+        src: "helicoptere-eclate",
         alt: "Vue éclatée de l’hélicoptère, pièces écartées les unes des autres",
         caption: "Vue éclatée",
         description: "Les pièces écartées, pour voir comment l’appareil se monte.",
       },
       {
-        src: "/projects/helicoptere-ma-part.webp",
+        src: "helicoptere-ma-part",
         alt: "Hélicoptère avec le cockpit et le train d’atterrissage en bleu, le reste en transparence",
         caption: "Ma part",
         description: "En bleu, ce que j’ai modélisé. Le reste vient de mes coéquipiers.",
@@ -798,7 +737,7 @@ export const projectDetails: ProjectDetail[] = [
     label: "Théorie du contrôle - projet en cours",
     summary:
       "Faire tenir un cap et une vitesse à un drone naval, malgré les vagues et le vent qui le dévient en permanence.",
-    heroImage: "/projects/drone-naval-boucle.webp",
+    heroImage: "drone-naval-boucle",
     imageAlt: "Schéma de la boucle de régulation d’un drone naval soumis aux vagues et au vent",
     role:
       "Modélisation du drone et régulation du cap et de la vitesse sous MATLAB, dans le cadre du cours de théorie du contrôle.",
@@ -832,7 +771,7 @@ export const projectDetails: ProjectDetail[] = [
     label: "IoT & prototype fonctionnel",
     summary:
       "Une maquette de maison connectée et son jumeau numérique, où le chauffage ne se met en route que lorsqu’une personne entre dans la pièce.",
-    heroImage: "/projects/chauffage-iot-demo.webp",
+    heroImage: "chauffage-iot-demo",
     imageAlt: "Maquette de maison imprimée en 3D à côté de l’interface de pilotage du chauffage",
     role:
       "Projet d’équipe : conception de la maquette, électronique autour de l’ESP32 et interface de pilotage.",
@@ -866,7 +805,7 @@ export const projectDetails: ProjectDetail[] = [
     ],
     gallery: [
       {
-        src: "/projects/chauffage-iot-maquette.webp",
+        src: "chauffage-iot-maquette",
         alt: "Maquette de maison imprimée en 3D avec ses capteurs",
         caption: "La maquette",
         description:
@@ -880,7 +819,7 @@ export const projectDetails: ProjectDetail[] = [
     label: "Machine learning - données industrielles",
     summary:
       "Peut-on estimer l’impureté d’un minerai de fer avec les capteurs de l’usine, avant le résultat du laboratoire ? Une étude à quatre sur 737 453 lignes de données.",
-    heroImage: "/projects/silice-modeles.webp",
+    heroImage: "silice-modeles",
     imageAlt: "Comparaison de l’erreur de six modèles avec une référence médiane",
     role:
       "Responsable du protocole d’évaluation, des métriques et de la référence. Participation au nettoyage des données.",
@@ -914,7 +853,7 @@ export const projectDetails: ProjectDetail[] = [
     ],
     gallery: [
       {
-        src: "/projects/silice-valeurs-recopiees.webp",
+        src: "silice-valeurs-recopiees",
         fit: "contain",
         alt: "Valeurs de laboratoire recopiées sur de longues périodes",
         caption: "Valeurs recopiées",
@@ -922,7 +861,7 @@ export const projectDetails: ProjectDetail[] = [
           "En rouge, les périodes où une même valeur est répétée au lieu d’être mesurée.",
       },
       {
-        src: "/projects/silice-decoupage.webp",
+        src: "silice-decoupage",
         fit: "contain",
         alt: "Découpage chronologique entre entraînement, validation et test",
         caption: "Découpage chronologique",
@@ -937,7 +876,7 @@ export const projectDetails: ProjectDetail[] = [
     label: "Algorithmes de graphes & base de données",
     summary:
       "Une application qui met en relation clients et cuisiniers, puis calcule le meilleur trajet de livraison sur le réseau du métro parisien.",
-    heroImage: "/projects/liv-in-paris-reseau.webp",
+    heroImage: "liv-in-paris-reseau",
     imageAlt: "Réseau du métro parisien avec un plus court chemin mis en évidence",
     role:
       "Développement en équipe de 3 : base de données, gestion des utilisateurs et des commandes, statistiques.",
@@ -971,7 +910,7 @@ export const projectDetails: ProjectDetail[] = [
     ],
     gallery: [
       {
-        src: "/projects/liv-in-paris-application.webp",
+        src: "liv-in-paris-application",
         alt: "Carte du métro générée par l’application",
         caption: "Image générée par l’application",
         description:
@@ -985,7 +924,7 @@ export const projectDetails: ProjectDetail[] = [
     label: "Programmation orientée objet",
     summary:
       "Un jeu de combat au tour par tour dans la console, où l’on peut vaincre ses adversaires ou gagner leur clémence.",
-    heroImage: "/projects/jeu-de-role-combat.webp",
+    heroImage: "jeu-de-role-combat",
     imageAlt: "Écran de combat du jeu de rôle dans la console",
     role:
       "Conception des classes, système de combat, inventaire et chargement des données.",
@@ -1050,7 +989,7 @@ export const projectDetails: ProjectDetail[] = [
     label: "CAO & rendu 3D",
     summary:
       "Projet personnel pour apprendre à passer d’une modélisation SolidWorks à une scène Blender crédible et lisible.",
-    heroImage: "/projects/blender-lamp-overhead-desk.webp",
+    heroImage: "blender-lamp-overhead-desk",
     imageAlt: "Rendu Blender d’un bureau avec lampe connectée",
     role: "Modélisation, matériaux, cadrages, mise en scène et rendu produit.",
     stack: ["SolidWorks", "Blender", "Modélisation 3D", "Lighting", "Rendu produit"],
@@ -1073,19 +1012,19 @@ export const projectDetails: ProjectDetail[] = [
     ],
     gallery: [
       {
-        src: "/projects/blender-lamp-base-closeup.webp",
+        src: "blender-lamp-base-closeup",
         alt: "Gros plan sur la base de la lampe connectée",
         caption: "Base & interface",
         description: "Détail sur la base, la molette circulaire et les matériaux sombres.",
       },
       {
-        src: "/projects/blender-lamp-side-plan.webp",
+        src: "blender-lamp-side-plan",
         alt: "Vue latérale du bureau avec lampe connectée",
         caption: "Plan latéral",
         description: "Mise en scène de la lampe dans un environnement de prototypage.",
       },
       {
-        src: "/projects/blender-lamp-top-closeup.webp",
+        src: "blender-lamp-top-closeup",
         alt: "Vue rapprochée de la lampe avec faisceau lumineux",
         caption: "Cadrage produit",
         description: "Cadrage plus cinématique centré sur la lampe et son faisceau.",

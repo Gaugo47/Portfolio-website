@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { loadModel, pixelRatio } from "@/lib/loadModel";
 
 /** Pièces mises en couleur : ma part, ou celles qui viennent d'une inspiration. */
 export type HighlightMode = "none" | "mine" | "origins" | "racer" | "tigre";
@@ -67,7 +68,7 @@ function explodeShift(name: string, center: THREE.Vector3) {
 
 export async function createModelViewer(container: HTMLElement, url: string): Promise<ModelViewerHandle> {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(pixelRatio());
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.15;
   const canvas = renderer.domElement;
@@ -113,7 +114,7 @@ export async function createModelViewer(container: HTMLElement, url: string): Pr
   canvas.addEventListener("pointerup", release);
   canvas.addEventListener("pointerleave", disableZoom);
 
-  const gltf = await new GLTFLoader().loadAsync(url);
+  const gltf = await new GLTFLoader().parseAsync(await loadModel(url), "");
   scene.add(gltf.scene);
 
   const tint = (color: number) => ({

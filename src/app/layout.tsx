@@ -1,61 +1,36 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Mono, Instrument_Serif, Space_Grotesk } from "next/font/google";
-import { ParticleField } from "@/components/ParticleField";
-import { SitePreloader } from "@/components/SitePreloader";
+import localFont from "next/font/local";
 import { assetPath } from "@/lib/assetPath";
 import "./globals.css";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-body",
-});
+const hanken = localFont({ src: "./fonts/hanken-grotesk.woff2", weight: "100 900", display: "swap", variable: "--font-body" });
+const plexMono = localFont({ src: "./fonts/ibm-plex-mono.woff2", weight: "500", display: "swap", variable: "--font-mono", preload: false });
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-display",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  display: "swap",
-  weight: ["500", "600"],
-  variable: "--font-mono",
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ["latin"],
-  display: "swap",
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-serif",
-});
+const site = "https://gaugo47.github.io/Portfolio-website";
+const description =
+  "Portfolio de Gauthier Defoy, étudiant ingénieur en robotique à l’ESILV : robots, mécanique, électronique et logiciel. Stage recherché du 12 avril au 31 août 2027.";
 
 export const metadata: Metadata = {
-  title: {
-    default: "Gauthier Defoy — Robotique & IA",
-    template: "%s | Gauthier Defoy",
-  },
-  description:
-    "Portfolio de Gauthier Defoy, étudiant ingénieur à l'ESILV. Robotique, IA locale, vision par ordinateur et prototypes mécatroniques — de l'idée au prototype fonctionnel.",
-  icons: {
-    icon: assetPath("/favicon.svg"),
-  },
+  metadataBase: new URL(`${site}/`),
+  title: { default: "Gauthier Defoy, robotique", template: "%s | Gauthier Defoy" },
+  description,
+  icons: { icon: assetPath("/favicon.svg") },
   openGraph: {
-    title: "Gauthier Defoy — Robotique & IA",
-    description:
-      "Étudiant ingénieur à l'ESILV. Systèmes mécatroniques, IA embarquée et interfaces humain-machine, présentés en études de cas.",
+    title: "Gauthier Defoy, robotique",
+    description,
     type: "website",
     locale: "fr_FR",
     alternateLocale: "en_US",
+    images: [{ url: `${site}/partage.jpg`, width: 1200, height: 630, alt: "Je construis des robots. Gauthier Defoy" }],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#05070c",
+  viewportFit: "cover",
+  themeColor: "#000000",
 };
 
 const contentSecurityPolicy = [
@@ -66,7 +41,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://prod.spline.design https://*.spline.design",
   "font-src 'self' data: https://www.gstatic.com",
-  "connect-src 'self' https://prod.spline.design https://*.spline.design https://www.gstatic.com https://unpkg.com https://raw.githubusercontent.com",
+  "connect-src 'self' data: blob: https://prod.spline.design https://*.spline.design https://www.gstatic.com https://unpkg.com",
   "child-src 'self' blob:",
   "worker-src 'self' blob:",
   "media-src 'self' blob:",
@@ -74,33 +49,14 @@ const contentSecurityPolicy = [
   "upgrade-insecure-requests",
 ].join("; ");
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="fr"
-      suppressHydrationWarning
-      className={`${archivo.variable} ${spaceGrotesk.variable} ${ibmPlexMono.variable} ${instrumentSerif.variable}`}
-    >
+    <html lang="fr" className={`${hanken.variable} ${plexMono.variable}`}>
       <head>
         <meta httpEquiv="Content-Security-Policy" content={contentSecurityPolicy} />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
-        {/* Applique le thème clair avant le premier rendu pour éviter tout flash */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              "try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.add('light')}}catch(e){}",
-          }}
-        />
       </head>
-      <body>
-        <ParticleField />
-        <SitePreloader />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

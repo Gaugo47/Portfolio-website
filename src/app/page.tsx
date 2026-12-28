@@ -1,5 +1,10 @@
-import { RefinedHome } from "@/components/RefinedHome";
+import type { Metadata } from "next";
+import { Home } from "@/components/home/Home";
 
-export default function Home() {
-  return <RefinedHome />;
+export const metadata: Metadata = {
+  alternates: { canonical: "/", languages: { fr: "/", en: "/en" } },
+};
+
+export default function FrenchHome() {
+  return <Home lang="fr" />;
 }
