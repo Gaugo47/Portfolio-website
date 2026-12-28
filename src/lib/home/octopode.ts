@@ -26,6 +26,7 @@ export function octopode(signal: AbortSignal) {
   const intro = find(".m1 .mt");
   const zoom = find(".mp");
   const photo = find(".mp img");
+  const arrow = section.querySelector<SVGElement>(".moi")!;
   const stage = find("#octo");
   const panel = find(".m2");
   const text = find(".m2 .mt");
@@ -58,10 +59,10 @@ export function octopode(signal: AbortSignal) {
     const right = W - mix(x0 + card.width, W, z);
     const bottom = H - mix(y0 + card.height, H, z);
     zoom.style.clipPath = `inset(${top}px ${right}px ${bottom}px ${left}px)`;
-    photo.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
+    photo.style.transform = arrow.style.transform = `translate(${tx}px,${ty}px) scale(${s})`;
 
     const leave = 1 - smooth(p, 0.1, 0.2);
-    post.style.opacity = intro.style.opacity = String(leave);
+    post.style.opacity = intro.style.opacity = arrow.style.opacity = String(leave);
     const model = smooth(p, 0.36, 0.45);
     stage.style.opacity = String(model);
     zoom.style.opacity = String(1 - smooth(p, 0.44, 0.55));

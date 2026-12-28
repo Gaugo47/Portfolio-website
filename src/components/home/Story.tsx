@@ -64,8 +64,8 @@ function Before({ lang }: { lang: Lang }) {
                   className="shot"
                   sizes={HALF}
                   alt={t(
-                    "L’équipe en tee-shirt ESILV rouge présente le robot octopode, une boîte rouge et bleue à huit pattes",
-                    "The team in red ESILV T-shirts presents the robot, a red and blue box with eight legs",
+                    "L’équipe en tee-shirt ESILV rouge présente le robot octopode, une boîte rouge et bleue à huit pattes. Gauthier est au milieu.",
+                    "The team in red ESILV T-shirts presents the robot, a red and blue box with eight legs. Gauthier is in the middle.",
                   )}
                 />
                 <div className="ic" aria-hidden="true">
@@ -96,6 +96,12 @@ function Before({ lang }: { lang: Lang }) {
           </div>
           <div className="mp" aria-hidden="true">
             <Pic name="octopode-esilv" alt="" sizes="(max-width: 800px) 720px, 1200px" />
+            <svg className="moi" viewBox="0 0 1200 1408">
+              <path d="M842 92C760 70 692 110 676 216M647 183l28 35 32-30" />
+              <text x="860" y="113">
+                {t("Moi", "Me")}
+              </text>
+            </svg>
           </div>
           <div className="m3" id="octo" />
           <div className="m2 band">
