@@ -42,7 +42,19 @@ export function CrealabScene({ lang = "fr", detail }: SceneProps) {
           {t("Réducteur", "Gearbox")}
         </button>
         <button type="button" data-v="room" aria-pressed="false">
-          {t("Démo dans une pièce", "Demo in a room")}
+          {t("Démo dans l’atelier", "Demo in the workshop")}
+        </button>
+      </div>
+      <div className="seg places" id="places" role="group" aria-label={t("Où projeter", "Where to project")} hidden>
+        <span>{t("Projeter", "Project")}</span>
+        <button type="button" data-p="wall" aria-pressed="true">
+          {t("Au mur", "On the wall")}
+        </button>
+        <button type="button" data-p="cut" aria-pressed="false">
+          {t("Un patron à découper", "A cutting pattern")}
+        </button>
+        <button type="button" data-p="circuit" aria-pressed="false">
+          {t("Un schéma électrique", "A circuit diagram")}
         </button>
       </div>
       <div className="ctl" id="ctl">

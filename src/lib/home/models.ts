@@ -1,5 +1,6 @@
 import { assetPath } from "@/lib/assetPath";
 import { rigHome, type RigAxis, type RigPose, type RigView } from "@/lib/rigConfig";
+import type { Place } from "@/lib/rigRoom";
 import { all, choice, reducedMotion, whenNear } from "./dom";
 
 const MARGIN = "900px";
@@ -40,6 +41,8 @@ export function crealab(signal: AbortSignal) {
       }
     };
     show();
+    const bar = document.getElementById("places");
+    const places = all<HTMLButtonElement>("[data-p]");
     try {
       const { createRigViewer } = await import("@/lib/rigViewer");
       const viewer = await createRigViewer(box, assetPath("/models/crealab.glb"), (next) => {
@@ -69,17 +72,25 @@ export function crealab(signal: AbortSignal) {
           viewer.setProjector(true);
           viewer.setView("home");
           message.say(box.dataset.loading);
-          viewer.setRoom(true, reducedMotion()).then(
-            () => box.dataset.view === "room" && message.say(box.dataset.room),
-            message.failed,
-          );
+          let told = "";
+          const arrive = (place: string) => {
+            if (box.dataset.view !== "room") return;
+            for (const other of places) other.setAttribute("aria-pressed", String(other.dataset.p === place));
+            // Le mode d’emploi du mur ne s’affiche qu’une fois ; sur la paillasse, l’image parle d’elle-même.
+            const text = place === "wall" && !told ? box.dataset.room : "";
+            told ||= text ?? "";
+            message.say(text);
+          };
+          viewer.setRoom(true, reducedMotion(), arrive).then(() => bar && (bar.hidden = box.dataset.view !== "room"), message.failed);
           return;
         }
         message.say("");
-        void viewer.setRoom(false, false);
+        if (bar) bar.hidden = true;
+        void viewer.setRoom(false);
         viewer.setProjector(view === "projector");
         viewer.setView(view === "projector" ? "home" : (view as RigView));
       });
+      choice(places, signal, (button) => viewer.setPlace(button.dataset.p as Place));
     } catch {
       message.failed();
     }

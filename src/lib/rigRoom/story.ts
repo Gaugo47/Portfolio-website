@@ -1,6 +1,6 @@
 import type { Interface } from "./interface";
 
-type Step = { press: string } | { drag: string; to: number } | { wait: number };
+type Step = { press: string } | { drag: string; to: number } | { wait: number } | { leave: true };
 
 /** Ce que fait le personnage quand personne ne touche à l’interface. */
 const steps: Step[] = [
@@ -14,7 +14,9 @@ const steps: Step[] = [
   { drag: "rail", to: 100 },
   { wait: 2.6 },
   { press: "retour" },
-  { wait: 0.6 },
+  { wait: 0.8 },
+  { leave: true },
+  { wait: 0.8 },
   { press: "tutoriels" },
   { wait: 0.8 },
   { press: "cours-0" },
@@ -34,7 +36,7 @@ const steps: Step[] = [
 const IDLE = 7;
 
 /** La main : elle suit l’histoire, ou le visiteur dès qu’il pointe l’image. */
-export function createHand(ui: Interface, still: boolean) {
+export function createHand(ui: Interface, still: boolean, leave: () => void) {
   const want = { x: ui.cursor.x, y: ui.cursor.y, down: false };
   let index = 0;
   let clock = 0;
@@ -70,6 +72,10 @@ export function createHand(ui: Interface, still: boolean) {
     if ("wait" in step) {
       if (clock > step.wait) next();
       return;
+    }
+    if ("leave" in step) {
+      next();
+      return leave();
     }
     const spot = ui.find("press" in step ? step.press : step.drag);
     if (!spot) return next();

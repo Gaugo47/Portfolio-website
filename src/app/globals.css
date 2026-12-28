@@ -109,6 +109,9 @@ figcaption { margin-top: 10px; font-size: 15px; line-height: 1.4; color: var(--g
 /* Boutons de choix et curseurs */
 .seg { display: flex; flex-wrap: wrap; gap: 8px; }
 .seg button { font-weight: 500; min-height: 44px; padding: 0 18px; background: none; border: 1px solid currentColor; border-radius: 0; }
+.seg[hidden] { display: none; }
+.places { align-items: center; }
+.places span { margin-right: 6px; }
 .seg button[aria-pressed="true"] { background: var(--k); color: var(--w); border-color: var(--k); }
 .ctl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 26px; }
 .ctl label { display: grid; gap: 4px; font-size: 15px; }

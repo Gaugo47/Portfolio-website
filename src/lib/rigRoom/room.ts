@@ -3,11 +3,11 @@ import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeom
 
 /** Une unité vaut 10 cm. Le rail est à y = 0, contre le mur du fond ; l’image est sur le mur de droite. */
 export const FLOOR = -23;
-export const WALL = 15;
+export const WALL = 11;
 const BACK = -1.25;
 const TOP = 5;
 const LEFT = -25;
-const FRONT = 37;
+const FRONT = 43;
 
 /** La pièce : deux murs, un sol, le support en bois du rail, un établi et son imprimante 3D. */
 export function createRoom() {
@@ -61,12 +61,12 @@ export function createRoom() {
   box(26.4, 0.9, 0.42, steel, -7.8, 0, -0.45);
 
   // Établi, imprimante 3D et bobines
-  const [bx, bz] = [-8, 2.6];
-  soft(20, 0.55, 6.4, 0.12, plank, bx, FLOOR + 9, bz);
-  for (const x of [-9.3, 9.3]) for (const z of [-2.6, 2.6]) box(0.45, 8.8, 0.45, dark, bx + x, FLOOR + 4.4, bz + z);
-  box(18.6, 0.35, 5.2, dark, bx, FLOOR + 2.4, bz);
+  const [bx, bz] = [-7.4, 2.85];
+  soft(21.4, 0.55, 7.5, 0.12, plank, bx, FLOOR + 9, bz);
+  for (const x of [-10, 10]) for (const z of [-3.1, 3.1]) box(0.45, 8.8, 0.45, dark, bx + x, FLOOR + 4.4, bz + z);
+  box(20, 0.35, 6.2, dark, bx, FLOOR + 2.4, bz);
   const top = FLOOR + 9.28;
-  const px = -13.2;
+  const px = -13;
   box(4.6, 0.7, 4.4, dark, px, top + 0.35, bz);
   for (const x of [-2.1, 2.1]) box(0.32, 4.9, 0.32, steel, px + x, top + 2.8, bz - 0.7);
   box(4.52, 0.36, 0.36, dark, px, top + 5.3, bz - 0.7);
@@ -80,19 +80,19 @@ export function createRoom() {
     add(new THREE.CylinderGeometry(0.72, 0.72, 0.6, 32), material, x, y + 0.42, z);
     for (const dy of [0.09, 0.75]) add(new THREE.CylinderGeometry(0.98, 0.98, 0.1, 32), dark, x, y + dy, z);
   };
-  spool(-9.2, top, 1.2, green);
-  spool(-9.2, top + 0.86, 1.2, blue);
-  spool(-7, top, 1.5, orange);
+  spool(-16.8, top, 1, green);
+  spool(-16.8, top + 0.86, 1, blue);
+  spool(-16.8, top, 3.6, orange);
   // Pièces du réducteur posées à plat
-  add(new THREE.TorusGeometry(0.75, 0.24, 10, 12), blue, -4.6, top + 0.24, 3.4).rotation.x = Math.PI / 2;
-  add(new THREE.CylinderGeometry(0.55, 0.55, 0.22, 12), green, -2.7, top + 0.11, 3.8);
+  add(new THREE.TorusGeometry(0.75, 0.24, 10, 12), blue, 1.6, top + 0.24, 0.5).rotation.x = Math.PI / 2;
+  add(new THREE.CylinderGeometry(0.55, 0.55, 0.22, 12), green, 2.2, top + 0.11, 2);
   // Bacs de rangement
   [green, white, blue].forEach((material, i) => soft(4.3, 2.5, 3.8, 0.2, material, -13 + i * 5, FLOOR + 3.85, bz));
 
   // Caméra qui suit les gestes, sous l’image
-  soft(0.7, 0.7, 1.7, 0.2, dark, WALL - 0.45, -16.2, 14);
-  add(new THREE.CylinderGeometry(0.2, 0.2, 0.12, 24), steel, WALL - 0.84, -16.2, 14).rotation.z = Math.PI / 2;
-  rod(0.07, FLOOR * -1 - 16.8, dark, WALL - 0.2, (FLOOR - 16.8) / 2, 14);
+  soft(0.7, 0.7, 1.7, 0.2, dark, WALL - 0.45, -16.4, 19.6);
+  add(new THREE.CylinderGeometry(0.2, 0.2, 0.12, 24), steel, WALL - 0.84, -16.4, 19.6).rotation.z = Math.PI / 2;
+  rod(0.07, FLOOR * -1 - 16.8, dark, WALL - 0.2, (FLOOR - 16.8) / 2, 19.6);
 
   // Tabouret
   const [sx, sz] = [6.5, 6];
@@ -106,14 +106,14 @@ export function createRoom() {
   // Lumière douce du plafond, qui porte les ombres
   const sun = new THREE.DirectionalLight(0xfff4e6, 1.5);
   sun.position.set(-20, 34, 30);
-  sun.target.position.set(-4, -14, 13);
+  sun.target.position.set(-4, -14, 17);
   sun.castShadow = true;
   const size = window.innerWidth < 800 ? 1024 : 2048;
   sun.shadow.mapSize.set(size, size);
   sun.shadow.bias = -0.0006;
   sun.shadow.normalBias = 0.06;
   sun.shadow.radius = 5;
-  Object.assign(sun.shadow.camera, { left: -34, right: 34, top: 30, bottom: -30, near: 1, far: 110 });
+  Object.assign(sun.shadow.camera, { left: -38, right: 38, top: 32, bottom: -30, near: 1, far: 110 });
   group.add(sun, sun.target);
 
   const materials = [wall, edge, floor, wood, plank, dark, steel, white, green, blue, orange, led];

@@ -6,7 +6,7 @@ import { loadModel, pixelRatio } from "@/lib/loadModel";
 import { createProjector, LENS } from "@/lib/rigProjector";
 import { rigHome } from "@/lib/rigConfig";
 import type { RigAxis, RigPose, RigView } from "@/lib/rigConfig";
-import type { RigRoom } from "@/lib/rigRoom";
+import type { Place, RigRoom } from "@/lib/rigRoom";
 
 export type RigViewerHandle = {
   setPose: (pose: RigPose, axis?: RigAxis) => void;
@@ -15,7 +15,9 @@ export type RigViewerHandle = {
   setView: (view: RigView) => void;
   setProjector: (on: boolean) => void;
   /** Place le rail dans une pièce, avec quelqu’un qui commande l’interface projetée. */
-  setRoom: (on: boolean, still: boolean) => Promise<void>;
+  setRoom: (on: boolean, still?: boolean, onPlace?: (place: Place) => void) => Promise<void>;
+  /** Au mur, ou sur la paillasse. */
+  setPlace: (place: Place) => void;
   resetCamera: () => void;
   dispose: () => void;
 };
@@ -70,9 +72,12 @@ const views: Record<RigView, { position: [number, number, number]; target: [numb
 // Points que la caméra doit garder à l'écran dans la démo.
 const WIDE = [-0.84, 0.17, 0.46] as const;
 const NARROW = [-0.86, 0.16, 0.42] as const;
-const roomFrame: Record<"wide" | "narrow", Array<[number, number, number]>> = {
-  wide: [[-21, 2.5, 0], [15, 4, 34.5], [8, -23.5, 33], [15, 5, 0]],
-  narrow: [[-17, 2, 0], [15, 1, 0], [15, 1, 30], [9, -23.5, 33], [-6, -23, 6]],
+const BENCH = [-0.68, 0.66, 0.5] as const;
+const roomFrame: Record<"wide" | "narrow" | "bench" | "benchNarrow", Array<[number, number, number]>> = {
+  wide: [[-21, 2.5, 0], [11, 4, 40], [4, -23.5, 39], [11, 5, 0]],
+  bench: [[-10, -13.7, 0], [-10, -13.7, 6.6], [-5.5, 1.6, 3], [0, -13.7, 0], [-2.1, -5.4, 9], [-2.1, -16, 9]],
+  benchNarrow: [[-9.7, -13.7, 0], [-9.7, -13.7, 6.6], [-5.5, -1, 4], [0, -13.7, 0], [-2.1, -5.4, 9], [-2.1, -16, 9]],
+  narrow: [[-17, 2, 0], [11, 1, 0], [11, 1, 36], [5, -23.5, 39], [-6, -23, 6]],
 };
 
 // Dans la vue du réducteur, chaque rôle a sa couleur : entrée, disques, sortie.
@@ -272,11 +277,12 @@ export async function createRigViewer(
   /** Cadre la pièce au plus près, quelle que soit la forme de l’écran. */
   const roomCamera = () => {
     const narrow = camera.aspect < 1.25;
-    const direction = new THREE.Vector3(...(narrow ? NARROW : WIDE)).normalize();
+    const onBench = room && room.place() !== "wall";
+    const direction = new THREE.Vector3(...(onBench ? BENCH : narrow ? NARROW : WIDE)).normalize();
     const probe = camera.clone();
     const at = new THREE.Vector3(-2, -9, 13);
     let distance = 60;
-    const frame = narrow ? roomFrame.narrow : roomFrame.wide;
+    const frame = roomFrame[onBench ? (narrow ? "benchNarrow" : "bench") : narrow ? "narrow" : "wide"];
     for (let i = 0; i < 24; i++) {
       probe.position.copy(direction).multiplyScalar(distance).add(at);
       probe.lookAt(at);
@@ -404,7 +410,7 @@ export async function createRigViewer(
     }
     applyPose(delta);
     if (goal) {
-      const ease = 1 - Math.exp(-delta * 4.5);
+      const ease = 1 - Math.exp(-delta * (inRoom ? 1.8 : 4.5));
       camera.position.lerp(goal.position, ease);
       controls.target.lerp(goal.target, ease);
       if (camera.position.distanceTo(goal.position) < 0.01) goal = undefined;
@@ -455,10 +461,14 @@ export async function createRigViewer(
       paint();
       goal = cameraFor();
     },
-    setRoom: async (on, still) => {
+    setPlace: (place) => room?.setPlace(place),
+    setRoom: async (on, still = false, onPlace) => {
       wantsRoom = on;
       if (on && !room) {
-        const made = await import("@/lib/rigRoom").then(({ createRigRoom }) => createRigRoom(still));
+        const made = await import("@/lib/rigRoom").then(({ createRigRoom }) => createRigRoom(still, (place) => {
+          onPlace?.(place);
+          if (inRoom) goal = cameraFor();
+        }));
         if (disposed || room) return made.dispose();
         room = made;
         gltf.scene.traverse((child) => {
@@ -480,7 +490,7 @@ export async function createRigViewer(
       camera.near = inRoom ? 1 : 0.05;
       camera.far = inRoom ? 260 : 120;
       camera.updateProjectionMatrix();
-      controls.minDistance = inRoom ? 20 : limits.near;
+      controls.minDistance = inRoom ? 12 : limits.near;
       controls.maxDistance = inRoom ? 150 : limits.far;
       controls.minAzimuthAngle = inRoom ? -1.5 : -Infinity;
       controls.maxAzimuthAngle = inRoom ? -0.15 : Infinity;
@@ -489,6 +499,7 @@ export async function createRigViewer(
         if (child instanceof THREE.Mesh) for (const material of [child.material].flat()) material.needsUpdate = true;
       });
       paint();
+      if (inRoom) onPlace?.(room.place());
       // Changement de décor : la caméra saute, elle ne traverse pas les murs.
       const { position, target: look } = cameraFor();
       camera.position.copy(position);
