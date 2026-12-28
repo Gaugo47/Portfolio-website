@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
+import { Component, Suspense, lazy, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Application } from "@splinetool/runtime";
 
 const Spline = lazy(() => import("@splinetool/react-spline"));
@@ -15,6 +15,20 @@ function SplineFallback() {
       </div>
     </div>
   );
+}
+
+// Si la scène Spline ne charge pas (réseau filtré, service indisponible), seul ce bloc
+// bascule sur le visuel de repli : le reste de la page reste affiché.
+class SplineErrorBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    return this.state.failed ? <SplineFallback /> : this.props.children;
+  }
 }
 
 interface SplineSceneProps {
@@ -132,15 +146,17 @@ export function SplineScene({ scene, className, interactive = false, keepAliveMs
   return (
     <div ref={containerRef} className={className}>
       {canUse3D && isMounted ? (
-        <Suspense
-          fallback={
-            <div className="flex h-full w-full items-center justify-center">
-              <span className="loader"></span>
-            </div>
-          }
-        >
-          <Spline scene={scene} className="h-full w-full" onLoad={handleLoad} renderOnDemand={!(interactive || continuous)} />
-        </Suspense>
+        <SplineErrorBoundary>
+          <Suspense
+            fallback={
+              <div className="flex h-full w-full items-center justify-center">
+                <span className="loader"></span>
+              </div>
+            }
+          >
+            <Spline scene={scene} className="h-full w-full" onLoad={handleLoad} renderOnDemand={!(interactive || continuous)} />
+          </Suspense>
+        </SplineErrorBoundary>
       ) : canUse3D ? (
         <div className="flex h-full w-full items-center justify-center bg-black/18">
           <span className="loader"></span>

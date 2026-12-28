@@ -56,7 +56,7 @@ const portfolioCopy = {
     },
     hero: {
       name: "Gauthier Defoy",
-      badge: "Étudiant ingénieur · ESILV — Robotique, IA & systèmes embarqués",
+      badge: "Stage robotique : 12 avril – 31 août 2027",
       title: "De l’idée au",
       titleAccent: "prototype fonctionnel.",
       copy:
@@ -78,7 +78,7 @@ const portfolioCopy = {
       ],
     },
     proof: [
-      { value: "13", label: "projets d’ingénierie menés" },
+      { value: "14", label: "projets d’ingénierie menés" },
       { value: "−52%", label: "de masse sur la structure Créalab v2" },
       { value: "3 domaines", label: "mécanique · électronique · IA" },
       { value: "100% local", label: "IA embarquée, sans cloud" },
@@ -369,7 +369,7 @@ const portfolioCopy = {
       { title: "IFT", copy: "Soutien institutionnel pour prototyper une idée technique.", logo: "/projects/ift-logo.png", logoAlt: "Logo IFT" },
       {
         title: "Kasetsart University",
-        copy: "Ouverture internationale et spécialisation à venir.",
+        copy: "Semestre international à Bangkok, suivi en anglais.",
         logo: "/logos/kasetsart-university.png",
         logoAlt: "Logo Kasetsart University",
       },
@@ -401,7 +401,7 @@ const portfolioCopy = {
     ],
     current: {
       eyebrow: "Actuellement",
-      title: "Je prépare ma spécialisation en robotique et systèmes intelligents.",
+      title: "Je suis en 4e année, majeure Robotique et Industrie 4.0.",
       copy:
         "Mes projets personnels me permettent d’explorer progressivement le contrôle moteur, la vision par ordinateur, l’embarqué et les architectures robotiques.",
       tags: ["Robotique", "Systèmes embarqués", "Vision", "Prototypage", "IA"],
@@ -417,7 +417,7 @@ const portfolioCopy = {
       title: "Construisons quelque chose",
       titleAccent: "ensemble.",
       copy:
-        "Je suis ouvert aux stages, collaborations, projets techniques et opportunités liées à la robotique, au prototypage et aux systèmes intelligents.",
+        "Je cherche un stage de 4 à 5 mois en robotique, entre le 12 avril et le 31 août 2027. Je suis aussi ouvert aux collaborations, projets techniques et opportunités liées à la robotique, au prototypage et aux systèmes intelligents.",
       email: "Me contacter",
       github: "GitHub",
       linkedin: "LinkedIn",
@@ -446,7 +446,7 @@ const portfolioCopy = {
     },
     hero: {
       name: "Gauthier Defoy",
-      badge: "Engineering student · ESILV — Robotics, AI & embedded systems",
+      badge: "Robotics internship: 12 April – 31 August 2027",
       title: "From idea to",
       titleAccent: "working prototype.",
       copy:
@@ -468,7 +468,7 @@ const portfolioCopy = {
       ],
     },
     proof: [
-      { value: "13", label: "engineering projects delivered" },
+      { value: "14", label: "engineering projects delivered" },
       { value: "−52%", label: "mass cut on Créalab structure v2" },
       { value: "3 domains", label: "mechanics · electronics · AI" },
       { value: "100% local", label: "on-device AI, no cloud" },
@@ -755,7 +755,7 @@ const portfolioCopy = {
       { title: "IFT", copy: "Institutional support to prototype a technical idea.", logo: "/projects/ift-logo.png", logoAlt: "IFT logo" },
       {
         title: "Kasetsart University",
-        copy: "International opening and upcoming specialization.",
+        copy: "International semester in Bangkok, taught in English.",
         logo: "/logos/kasetsart-university.png",
         logoAlt: "Kasetsart University logo",
       },
@@ -787,7 +787,7 @@ const portfolioCopy = {
     ],
     current: {
       eyebrow: "Now",
-      title: "I am preparing my specialization in robotics and intelligent systems.",
+      title: "I am in my fourth year, majoring in Robotics and Industry 4.0.",
       copy:
         "My personal projects help me progressively explore motor control, computer vision, embedded systems and robotic architectures.",
       tags: ["Robotics", "Embedded systems", "Vision", "Prototyping", "AI"],
@@ -803,7 +803,7 @@ const portfolioCopy = {
       title: "Let’s build something",
       titleAccent: "together.",
       copy:
-        "I am open to internships, collaborations, technical projects and opportunities related to robotics, prototyping and intelligent systems.",
+        "I am looking for a 4 to 5 month robotics internship between 12 April and 31 August 2027. I am also open to collaborations, technical projects and opportunities related to robotics, prototyping and intelligent systems.",
       email: "Contact me",
       github: "GitHub",
       linkedin: "LinkedIn",

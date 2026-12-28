@@ -24,12 +24,12 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
 
   if (!project) {
     return {
-      title: "Projet introuvable | Gauthier Defoy",
+      title: "Projet introuvable",
     };
   }
 
   return {
-    title: `${project.title} | Gauthier Defoy`,
+    title: project.title,
     description: project.summary,
   };
 }

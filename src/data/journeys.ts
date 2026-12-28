@@ -24,7 +24,7 @@ export type Journey = {
 
 export const journeys: Journey[] = [
   {
-    year: "2024",
+    year: "2023",
     from: {
       city: "Meaux",
       lat: 48.9602,
@@ -40,11 +40,11 @@ export const journeys: Journey[] = [
       alt: "Logo ESILV",
     },
     title: {
-      fr: "Etudes d'ingenieur a l'ESILV Nantes",
+      fr: "Études d’ingénieur à l’ESILV Nantes",
       en: "Engineering studies at ESILV Nantes",
     },
     description: {
-      fr: "Debut de mon parcours en ingenierie, prototypage et robotique.",
+      fr: "Début de mon parcours en ingénierie, prototypage et robotique.",
       en: "The start of my engineering, prototyping, and robotics path.",
     },
   },
@@ -65,11 +65,11 @@ export const journeys: Journey[] = [
       alt: "Logo Kasetsart University",
     },
     title: {
-      fr: "Semestre international a Kasetsart University",
+      fr: "Semestre international à Kasetsart University",
       en: "International semester at Kasetsart University",
     },
     description: {
-      fr: "Mobilite academique en Thailande avec des cours suivis entierement en anglais.",
+      fr: "Mobilité académique en Thaïlande avec des cours suivis entièrement en anglais.",
       en: "Academic mobility in Thailand with courses completed entirely in English.",
     },
     courses: {
@@ -98,11 +98,11 @@ export const journeys: Journey[] = [
       lng: 2.3522,
     },
     title: {
-      fr: "Retour a Paris avec une vision plus internationale",
+      fr: "Retour à Paris avec une vision plus internationale",
       en: "Return to Paris with a broader international perspective",
     },
     description: {
-      fr: "Retour en France pour poursuivre mon parcours ingenieur avec l'experience acquise en Asie.",
+      fr: "Retour en France pour poursuivre mon parcours d’ingénieur avec l’expérience acquise en Asie.",
       en: "Back in France to continue my engineering path with the perspective gained in Asia.",
     },
   },
