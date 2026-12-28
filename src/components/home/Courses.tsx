@@ -84,10 +84,16 @@ const years: Year[] = [
 ];
 
 const certifications: Array<{ name: Text; detail: Text }> = [
-  { name: same("TOEFL ITP"), detail: ["Anglais, niveau C1, 653 sur 677", "English, level C1, 653 out of 677"] },
+  { name: same("AI Fundamentals: Foundations for Understanding AI"), detail: ["IBM, novembre 2026", "IBM, November 2026"] },
+  { name: same("Data Fundamentals"), detail: ["IBM, octobre 2026", "IBM, October 2026"] },
+  {
+    name: same("Design Thinker"),
+    detail: ["dthinking academy, avec le Pôle Léonard de Vinci, novembre 2024", "dthinking academy, with Pôle Léonard de Vinci, November 2024"],
+  },
+  { name: same("TOEFL ITP"), detail: ["Anglais, niveau C1, 653 sur 677, décembre 2024", "English, level C1, 653 out of 677, December 2024"] },
   {
     name: ["Brevet d’initiation aéronautique", "French introductory aviation certificate (BIA)"],
-    detail: ["Mention Très Bien, 2023", "Highest honours, 2023"],
+    detail: ["Mention Très Bien, juin 2022", "Highest honours, June 2022"],
   },
 ];
 
