@@ -56,7 +56,7 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 .top .me { font-weight: 600; margin-right: auto; }
 .top .me:hover { text-decoration: none; }
 .nv { display: flex; gap: 26px; }
-.menu { display: none; }
+.menu, .lang abbr { display: none; }
 .btn {
   display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px;
   background: var(--w); color: var(--k); font-weight: 600; text-decoration: none; border: 1px solid var(--w);
@@ -196,7 +196,6 @@ input[type="range"] { width: 100%; height: 32px; accent-color: #000; margin: 0; 
 
 /* Projets */
 .sec { padding-block: var(--gap); display: grid; gap: clamp(28px, 4vw, 52px); }
-.ttl { display: grid; gap: 14px; }
 .cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 48px 24px; }
 .card { grid-column: span 2; display: grid; gap: 16px; align-content: start; position: relative; }
 .cards.all .card:nth-child(-n + 2) { grid-column: span 3; }
@@ -237,6 +236,7 @@ summary::-webkit-details-marker { display: none; }
 .det ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
 .cours li { padding-block: 10px; border-top: 1px solid var(--l); font-size: 18px; font-weight: 500; line-height: 1.35; }
 .cours li span { display: block; font-size: 15px; font-weight: 400; color: var(--g); }
+.cert { margin: 40px 0 16px; }
 .ku li:last-child { border-bottom: 1px solid var(--l); }
 .end { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); gap: 40px; align-items: end; padding-block: clamp(64px, 9vw, 140px) 48px; }
 .end > div { display: grid; gap: 26px; }
@@ -305,7 +305,10 @@ footer { overflow: hidden; }
 /* Tablette et téléphone */
 @media (max-width: 800px) {
   .nv { display: none; }
-  .top .in { gap: 18px; }
+  .top .in { gap: 15px; font-size: 16px; }
+  .top .btn { padding-inline: 14px; }
+  .lang span { display: none; }
+  .lang abbr { display: inline; }
   .menu { display: block; }
   .menu summary { padding-block: 12px; }
   .menu nav {
@@ -384,7 +387,7 @@ footer { overflow: hidden; }
   .nums { grid-template-columns: minmax(0, 1fr); }
   .ift { grid-template-columns: 72px minmax(0, 1fr); }
 }
-@media (max-width: 350px) {
+@media (max-width: 370px) {
   .gh { display: none; }
 }
 /* Téléphone à l’horizontale : tout doit tenir dans une faible hauteur. */

@@ -8,7 +8,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { links } from "@/data/links";
 import { kinds, projects } from "@/data/projects";
 import { assetPath } from "@/lib/assetPath";
-import { translator, type Lang } from "@/lib/i18n";
+import { projectPath, translator, type Lang } from "@/lib/i18n";
 
 const skills: Array<{ fr: [string, string, string]; en: [string, string, string] }> = [
   {
@@ -95,10 +95,7 @@ export function Home({ lang }: { lang: Lang }) {
 
         <section className="band" id="projets">
           <div className="in sec">
-            <div className="ttl">
-              <h2>{t("Tous mes projets", "All my projects")}</h2>
-              {lang === "en" && <p className="mute">The project pages are written in French.</p>}
-            </div>
+            <h2>{t("Tous mes projets", "All my projects")}</h2>
             <div className="seg fil" role="group" aria-label={t("Filtrer les projets", "Filter projects")}>
               {kinds.map((kind) => (
                 <button key={kind.id} type="button" data-f={kind.id} aria-pressed={!kind.id}>
@@ -120,7 +117,7 @@ export function Home({ lang }: { lang: Lang }) {
                     </span>
                     <div>
                       <h3>
-                        <a href={project.slug.startsWith("#") ? project.slug : assetPath(`/projects/${project.slug}`)}>{title}</a>
+                        <a href={project.slug.startsWith("#") ? project.slug : projectPath(project.slug, lang)}>{title}</a>
                       </h3>
                       <p>{pitch}</p>
                       <small>

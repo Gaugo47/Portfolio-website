@@ -2,12 +2,10 @@ import type { ReactNode } from "react";
 import { Clip } from "@/components/Clip";
 import { Pic } from "@/components/Pic";
 import { CrealabScene, HelicopterScene, Inspirations } from "@/components/Scenes";
-import { assetPath } from "@/lib/assetPath";
-import { translator, type Lang } from "@/lib/i18n";
+import { projectPath, translator, type Lang } from "@/lib/i18n";
 
 const HALF = "(max-width: 800px) 100vw, 45vw";
 const QUARTER = "(max-width: 800px) 45vw, 22vw";
-const page = (slug: string) => assetPath(`/projects/${slug}`);
 
 function Year({ year, title, children, className = "" }: { year: string; title: string; children: ReactNode; className?: string }) {
   return (
@@ -304,7 +302,7 @@ function Before({ lang }: { lang: Lang }) {
               </div>
             </div>
             <p>
-              <a href={page("systeme-motorise-projection")}>{t("Voir tout le projet Créalab Augmenté", "See the whole Créalab Augmenté project")}</a>
+              <a href={projectPath("systeme-motorise-projection", lang)}>{t("Voir tout le projet Créalab Augmenté", "See the whole Créalab Augmenté project")}</a>
             </p>
           </section>
 
@@ -335,7 +333,7 @@ function Before({ lang }: { lang: Lang }) {
                     "I work on an open-source quadruped: soldering, assembling a leg and choosing the motor controllers. That choice saves €1,800 on the full robot.",
                   )}
                 </p>
-                <a href={page("robot-dog-davinci-bot")}>{t("Voir le projet DaVinci Bot", "See DaVinci Bot")}</a>
+                <a href={projectPath("robot-dog-davinci-bot", lang)}>{t("Voir le projet DaVinci Bot", "See DaVinci Bot")}</a>
               </div>
             </div>
             <div className="row">
@@ -348,7 +346,7 @@ function Before({ lang }: { lang: Lang }) {
                     "For the association’s training sessions, I build wireless screen sharing on a Raspberry Pi, with its 3D-printed stand.",
                   )}
                 </p>
-                <a href={page("smart-screen")}>{t("Voir le projet Smart Screen", "See Smart Screen")}</a>
+                <a href={projectPath("smart-screen", lang)}>{t("Voir le projet Smart Screen", "See Smart Screen")}</a>
               </div>
             </div>
           </Year>
@@ -412,7 +410,7 @@ function After({ lang }: { lang: Lang }) {
                     "In the design office, I notice a repetitive task: the files handed over at the end of a construction site. I turn it into an internal tool that produces them as PDFs.",
                   )}
                 </p>
-                <a href={page("generateur-doe")}>{t("Voir le générateur", "See the generator")}</a>
+                <a href={projectPath("generateur-doe", lang)}>{t("Voir le générateur", "See the generator")}</a>
               </div>
             </div>
           </Year>
@@ -438,7 +436,7 @@ function After({ lang }: { lang: Lang }) {
               {t("Les composants sont commandés. Prochaine étape : les essais au banc.", "The components are ordered. Next step: bench tests.")}
             </p>
             <p>
-              <a href={page("nemesis-drone-autonome")}>{t("Voir le projet Nemesis", "See Nemesis")}</a>
+              <a href={projectPath("nemesis-drone-autonome", lang)}>{t("Voir le projet Nemesis", "See Nemesis")}</a>
             </p>
           </Year>
         </div>

@@ -83,6 +83,14 @@ const years: Year[] = [
   },
 ];
 
+const certifications: Array<{ name: Text; detail: Text }> = [
+  { name: same("TOEFL ITP"), detail: ["Anglais, niveau C1, 653 sur 677", "English, level C1, 653 out of 677"] },
+  {
+    name: ["Brevet d’initiation aéronautique", "French introductory aviation certificate (BIA)"],
+    detail: ["Mention Très Bien, 2023", "Highest honours, 2023"],
+  },
+];
+
 export function Courses({ lang }: { lang: Lang }) {
   const t = translator(lang);
   return (
@@ -150,6 +158,15 @@ export function Courses({ lang }: { lang: Lang }) {
               <li>Industrial Automation and Control</li>
               <li>Introduction to Finite Element Method</li>
               <li>Applied Probability and Statistics</li>
+            </ul>
+            <h3 className="cert">{t("Certifications", "Certifications")}</h3>
+            <ul className="ku">
+              {certifications.map((item) => (
+                <li key={item.name[1]}>
+                  {t(...item.name)}
+                  <span>{t(...item.detail)}</span>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

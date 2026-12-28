@@ -1,16 +1,17 @@
+import type { Lang } from "@/lib/i18n";
+import { english } from "./projectDetails.en";
+
 export type ProjectDetail = {
   slug: string;
   /** Modèle 3D à afficher sur la page */
   scene?: "crealab" | "helicoptere";
   title: string;
-  label: string;
   summary: string;
   heroImage?: string;
   imageAlt?: string;
   support?: {
     logo: string;
     logoAlt: string;
-    eyebrow: string;
     title: string;
     body: string;
   };
@@ -22,12 +23,10 @@ export type ProjectDetail = {
   }>;
   learnings: string[];
   versionOne?: {
-    label: string;
     title: string;
     body: string;
     media: Array<{
       type?: "image" | "video";
-      fit?: "cover" | "contain";
       src: string;
       poster?: string;
       alt: string;
@@ -37,7 +36,6 @@ export type ProjectDetail = {
   };
   gallery?: Array<{
     type?: "image" | "video";
-    fit?: "cover" | "contain";
     src: string;
     poster?: string;
     alt: string;
@@ -51,7 +49,6 @@ export type ProjectDetail = {
     description: string;
   };
   engineeringMetrics?: {
-    label: string;
     title: string;
     media?: Array<{
       src: string;
@@ -67,7 +64,6 @@ export type ProjectDetail = {
       afterValue: string;
       beforeKg: number;
       afterKg: number;
-      reductionLabel: string;
     };
     centerOfGravity: {
       label: string;
@@ -94,7 +90,6 @@ export type ProjectDetail = {
   costReduction?: {
     title: string;
     note: string;
-    quantityLabel: string;
     baseline: {
       label: string;
       unitCost: number;
@@ -117,7 +112,6 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "systeme-motorise-projection",
     title: "Créalab Augmenté",
-    label: "Prototype mécatronique & interface IA",
     summary:
       "Projet d’ingénierie né d’une idée que je portais depuis longtemps : passer d’un concept mis en scène en 3D avec la lampe Blender à un vrai système motorisé de projection, soutenu par l’IFT.",
     heroImage: "projector-positioning-clean",
@@ -126,7 +120,6 @@ export const projectDetails: ProjectDetail[] = [
     support: {
       logo: "ift-logo",
       logoAlt: "Logo de l’Institute for Future Technologies de De Vinci Higher Education",
-      eyebrow: "Soutien institutionnel",
       title: "Projet soutenu par l’IFT",
       body:
         "Le soutien de l’Institute for Future Technologies s’est fait par le biais de Marc Teyssier, directeur adjoint de l’institut.",
@@ -135,7 +128,6 @@ export const projectDetails: ProjectDetail[] = [
       "Chef de projet : formalisation de l’idée, constitution et organisation d’une équipe de 5 personnes au total, conception mécanique, réflexion système, prototypage, intégration d’une interface web et expérimentation d’un assistant IA local dans un projet soutenu par l’IFT.",
     stack: ["SolidWorks", "Impression 3D", "Moteurs pas-à-pas", "Python", "Docker", "Ollama", "Whisper", "HTML/CSS/JS"],
     versionOne: {
-      label: "Version 1",
       title: "Première version sur rail",
       body:
         "La première version du projet Créalab Augmenté reposait déjà sur un déplacement sur rail et un ensemble motorisé capable d’orienter le projecteur. Cette V1 m’a servi de base concrète pour observer les limites mécaniques du système : masse importante, encombrement, câblage exposé, équilibre du bras et intégration encore difficile dans l’espace. Elle a ensuite guidé la conception d’une version plus légère, mieux équilibrée et plus simple à maintenir.",
@@ -174,11 +166,6 @@ export const projectDetails: ProjectDetail[] = [
           "J’avais cette idée de système de projection motorisé depuis longtemps. Dans un premier temps, je l’ai mise sous une forme plus visuelle avec mon projet Blender autour de la lampe, afin d’explorer l’ambiance, l’objet et l’usage. Je voulais ensuite améliorer mes connaissances en mécanique, prototypage et intégration pour pouvoir réaliser ce concept en vrai. Ce passage du rendu 3D au prototype physique s’est concrétisé grâce à ce projet, soutenu par l’IFT (Institute for Future Technologies) par le biais de Marc Teyssier, directeur adjoint.",
       },
       {
-        title: "Version 1",
-        body:
-          "La première version du projet Créalab Augmenté reposait déjà sur un déplacement sur rail et un ensemble motorisé capable d’orienter le projecteur. Cette V1 m’a servi de base concrète pour observer les limites mécaniques du système : masse importante, encombrement, câblage exposé, équilibre du bras et intégration encore difficile dans l’espace. Elle a ensuite guidé la conception d’une version plus légère, mieux équilibrée et plus simple à maintenir.",
-      },
-      {
         title: "Pilotage d’équipe",
         body:
           "J’ai également été chef du projet. J’ai donc dû constituer une équipe de 5 personnes au total, moi compris, puis organiser le travail pour répartir les sujets entre conception mécanique, prototypage, interface, intégration et validation du système.",
@@ -214,7 +201,6 @@ export const projectDetails: ProjectDetail[] = [
       "Itérer sur masse, équilibre, coût et maintenabilité.",
     ],
     engineeringMetrics: {
-      label: "Optimisation mécanique",
       title: "Version 2 : moins de masse, meilleur équilibre.",
       media: [
         {
@@ -261,7 +247,6 @@ export const projectDetails: ProjectDetail[] = [
         afterValue: "≈ 4,8 kg",
         beforeKg: 10,
         afterKg: 4.8,
-        reductionLabel: "52 % de masse en moins",
       },
       centerOfGravity: {
         label: "Centre de gravité",
@@ -297,32 +282,6 @@ export const projectDetails: ProjectDetail[] = [
     },
     gallery: [
       {
-        src: "crealab-v1-rail-prototype",
-        alt: "Version 1 du système Créalab Augmenté montée sur rail",
-        caption: "Version 1 sur rail",
-        description:
-          "Première version du système motorisé de projection, utile pour identifier les limites de masse, d’équilibre, de câblage et d’intégration avant la V2.",
-      },
-      {
-        type: "video",
-        src: "crealab-v1-motion-test",
-        poster: "crealab-v1-motion-test-poster",
-        alt: "Vidéo de test de mouvement de la version 1 du système Créalab Augmenté",
-        caption: "V1 - test de mouvement",
-        description:
-          "Courte séquence de test montrant le comportement du prototype V1 avant l’optimisation mécanique.",
-      },
-      {
-        type: "video",
-        src: "crealab-v1-rail-demo",
-        poster: "crealab-v1-rail-demo-poster",
-        alt: "Vidéo de démonstration de la version 1 du système Créalab Augmenté sur rail",
-        caption: "V1 - démonstration sur rail",
-        description:
-          "Démonstration de la première version sur son rail, utilisée pour observer les limites d’intégration et préparer la V2.",
-      },
-      {
-        fit: "contain",
         src: "crealab-home",
         alt: "Écran d’accueil de l’interface Créalab Augmenté",
         caption: "Accueil modulaire",
@@ -330,7 +289,6 @@ export const projectDetails: ProjectDetail[] = [
           "Navigation par fonctions : positionnement, extinction, information, patrons, questions et tutoriels.",
       },
       {
-        fit: "contain",
         src: "crealab-positioning",
         alt: "Interface de positionnement du projecteur motorisé Créalab",
         caption: "Contrôle de position",
@@ -338,7 +296,6 @@ export const projectDetails: ProjectDetail[] = [
           "Sliders et vues de contrôle pour piloter les axes du projecteur sur son rail.",
       },
       {
-        fit: "contain",
         src: "crealab-pattern",
         alt: "Visionneuse 3D de patrons STL dans l’interface Créalab",
         caption: "Patrons & visualisation STL",
@@ -346,7 +303,6 @@ export const projectDetails: ProjectDetail[] = [
           "Bibliothèque, import et visualisation 3D pour préparer des fichiers liés au FabLab.",
       },
       {
-        fit: "contain",
         src: "crealab-tutorials",
         alt: "Page tutoriels avec vidéo intégrée dans l’interface Créalab",
         caption: "Tutoriels machine",
@@ -354,7 +310,6 @@ export const projectDetails: ProjectDetail[] = [
           "Sélection de tutoriels et lecture vidéo intégrée pour accompagner les usages atelier.",
       },
       {
-        fit: "contain",
         src: "crealab-ai-video",
         alt: "Réponse IA Créalab affichant une vidéo YouTube pertinente",
         caption: "Tool calling IA",
@@ -366,7 +321,6 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "robot-dog-davinci-bot",
     title: "DaVinci Bot, un chien robot",
-    label: "Stage robotique, électronique & prototypage",
     summary:
       "Stage au sein de l’association DaVinci Bot autour d’un chien robot open source, pensé comme vitrine technologique et plateforme de formation pour les élèves de l’ESILV.",
     heroImage: "davinci-bot-motor-assembly",
@@ -413,7 +367,6 @@ export const projectDetails: ProjectDetail[] = [
       title: "Réduction du budget des contrôleurs moteurs",
       note:
         "Estimation issue du rapport : 12 contrôleurs nécessaires, avec un passage d’ODrive S1 à VESC MINI 6.7.",
-      quantityLabel: "12 contrôleurs pour le robot complet",
       baseline: {
         label: "ODrive S1 FOC Controller",
         unitCost: 200,
@@ -443,7 +396,6 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "smart-screen",
     title: "Smart Screen",
-    label: "Stage DaVinci Bot - partage d’écran & Raspberry Pi",
     summary:
       "Projet réalisé pendant mon stage chez DaVinci Bot pour permettre aux membres de l’association de partager facilement l’écran d’un PC vers une télévision reliée à une Raspberry Pi 4, afin de faciliter les formations.",
     heroImage: "smart-screen-raspberry-stand",
@@ -517,7 +469,6 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "assistant-vocal-ia",
     title: "Assistant vocal IA",
-    label: "IA locale",
     summary:
       "Prototype logiciel pour explorer une interaction vocale avec reconnaissance, modèle local et logique d’actions.",
     role: "Développement Python, expérimentation de pipeline vocal et intégration de briques IA locales.",
@@ -543,7 +494,6 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "generateur-doe",
     title: "Générateur automatique de DOE",
-    label: "Automatisation",
     summary:
       "Outil interne développé pour Pian Entreprise, qui automatise la production des dossiers des ouvrages exécutés (DOE) remis en fin de chantier.",
     heroImage: "auto-doe-interface",
@@ -571,7 +521,6 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "nemesis-drone-autonome",
     title: "Nemesis, drone autonome",
-    label: "Proteus DeVinci - avionique & vision embarquée",
     summary:
       "Conception d’un drone autonome d’interception, destiné à contrer des drones hostiles, au sein de l’association étudiante de défense Proteus DeVinci. Le projet est en cours.",
     heroImage: "nemesis-drone",
@@ -610,7 +559,6 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "aileron-actif",
     title: "Aileron actif automobile",
-    label: "Ingénierie système & simulation",
     summary:
       "Modélisation d’un aileron arrière inspiré de la Ford GT, qui se déploie seul à haute vitesse et se redresse au freinage pour servir d’aérofrein.",
     heroImage: "aileron-actif-etats",
@@ -655,7 +603,6 @@ export const projectDetails: ProjectDetail[] = [
     gallery: [
       {
         src: "aileron-actif-simulink",
-        fit: "contain",
         alt: "Schéma Simulink de l’aileron actif",
         caption: "Modèle Simulink",
         description:
@@ -663,7 +610,6 @@ export const projectDetails: ProjectDetail[] = [
       },
       {
         src: "aileron-actif-courbes",
-        fit: "contain",
         alt: "Courbes de la vitesse simulée et de l’angle de l’aileron",
         caption: "Vitesse et angle",
         description:
@@ -674,7 +620,6 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "helicoptere-solidworks",
     title: "Hélicoptère de combat",
-    label: "Conception mécanique",
     summary:
       "Maquette numérique d’un hélicoptère à deux places, conçue à quatre sur SolidWorks. Elle s’inspire de quatre appareils : le Racer et le Tigre d’Airbus, le S-97 Raider et le Raider X de Sikorsky.",
     heroImage: "helicoptere-ensemble",
@@ -734,7 +679,6 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "drone-naval",
     title: "Drone naval autonome",
-    label: "Théorie du contrôle - projet en cours",
     summary:
       "Faire tenir un cap et une vitesse à un drone naval, malgré les vagues et le vent qui le dévient en permanence.",
     heroImage: "drone-naval-boucle",
@@ -768,7 +712,6 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "chauffage-intelligent",
     title: "Chauffage intelligent",
-    label: "IoT & prototype fonctionnel",
     summary:
       "Une maquette de maison connectée et son jumeau numérique, où le chauffage ne se met en route que lorsqu’une personne entre dans la pièce.",
     heroImage: "chauffage-iot-demo",
@@ -816,7 +759,6 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "prediction-silice",
     title: "Prédiction du taux de silice",
-    label: "Machine learning - données industrielles",
     summary:
       "Peut-on estimer l’impureté d’un minerai de fer avec les capteurs de l’usine, avant le résultat du laboratoire ? Une étude à quatre sur 737 453 lignes de données.",
     heroImage: "silice-modeles",
@@ -854,7 +796,6 @@ export const projectDetails: ProjectDetail[] = [
     gallery: [
       {
         src: "silice-valeurs-recopiees",
-        fit: "contain",
         alt: "Valeurs de laboratoire recopiées sur de longues périodes",
         caption: "Valeurs recopiées",
         description:
@@ -862,7 +803,6 @@ export const projectDetails: ProjectDetail[] = [
       },
       {
         src: "silice-decoupage",
-        fit: "contain",
         alt: "Découpage chronologique entre entraînement, validation et test",
         caption: "Découpage chronologique",
         description:
@@ -873,7 +813,6 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "liv-in-paris",
     title: "Liv’in Paris",
-    label: "Algorithmes de graphes & base de données",
     summary:
       "Une application qui met en relation clients et cuisiniers, puis calcule le meilleur trajet de livraison sur le réseau du métro parisien.",
     heroImage: "liv-in-paris-reseau",
@@ -921,7 +860,6 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "jeu-de-role-cpp",
     title: "Jeu de rôle en C++",
-    label: "Programmation orientée objet",
     summary:
       "Un jeu de combat au tour par tour dans la console, où l’on peut vaincre ses adversaires ou gagner leur clémence.",
     heroImage: "jeu-de-role-combat",
@@ -960,7 +898,6 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "globe-interactif-parcours",
     title: "Globe interactif de parcours",
-    label: "Visualisation interactive",
     summary:
       "Visualisation du parcours académique et international du portfolio, pensée pour rester lisible sur desktop comme sur mobile.",
     role: "Intégration front-end, adaptation responsive, optimisation du rendu et cohérence avec la narration du portfolio.",
@@ -986,7 +923,6 @@ export const projectDetails: ProjectDetail[] = [
   {
     slug: "lampe-connectee-modelisee",
     title: "Lampe connectée modélisée",
-    label: "CAO & rendu 3D",
     summary:
       "Projet personnel pour apprendre à passer d’une modélisation SolidWorks à une scène Blender crédible et lisible.",
     heroImage: "blender-lamp-overhead-desk",
@@ -1033,6 +969,25 @@ export const projectDetails: ProjectDetail[] = [
   },
 ];
 
-export function getProjectDetail(slug: string) {
-  return projectDetails.find((project) => project.slug === slug);
+/** Champs techniques, identiques dans les deux langues. */
+const fixed = new Set(["slug", "scene", "type", "src", "poster", "logo", "heroImage", "motor", "ratio", "previousRatio"]);
+
+/** Traduit tous les textes d’un projet. Un texte sans traduction bloque la construction du site. */
+function translate<T>(value: T, key = ""): T {
+  if (fixed.has(key)) return value;
+  if (typeof value === "string") {
+    const text = english[value];
+    if (text === undefined) throw new Error(`Traduction anglaise manquante : ${value}`);
+    return text as T;
+  }
+  if (Array.isArray(value)) return value.map((item) => translate(item, key)) as T;
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([name, item]) => [name, translate(item, name)])) as T;
+  }
+  return value;
+}
+
+export function getProjectDetail(slug: string, lang: Lang = "fr") {
+  const project = projectDetails.find((item) => item.slug === slug);
+  return project && lang === "en" ? translate(project) : project;
 }

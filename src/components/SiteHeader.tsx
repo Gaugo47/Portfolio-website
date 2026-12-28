@@ -1,10 +1,17 @@
 import { links } from "@/data/links";
 import { assetPath } from "@/lib/assetPath";
-import { translator, type Lang } from "@/lib/i18n";
+import { homePath, translator, type Lang } from "@/lib/i18n";
 
-export function SiteHeader({ lang = "fr", home = false }: { lang?: Lang; home?: boolean }) {
+type SiteHeaderProps = {
+  lang?: Lang;
+  home?: boolean;
+  /** Page affichée, sans le préfixe de langue, pour passer à sa traduction */
+  path?: string;
+};
+
+export function SiteHeader({ lang = "fr", home = false, path = "" }: SiteHeaderProps) {
   const t = translator(lang);
-  const base = home ? "" : assetPath("/");
+  const base = home ? "" : homePath(lang);
   const sections = [
     ["#parcours", t("Parcours", "Journey")],
     ["#projets", t("Projets", "Projects")],
@@ -15,21 +22,21 @@ export function SiteHeader({ lang = "fr", home = false }: { lang?: Lang; home?: 
       {label}
     </a>
   ));
-  const other = (
-    <a href={assetPath(lang === "fr" ? "/en" : "/")} hrefLang={lang === "fr" ? "en" : "fr"} lang={lang === "fr" ? "en" : "fr"}>
-      {lang === "fr" ? "English" : "Français"}
-    </a>
-  );
+  const other = lang === "fr" ? "en" : "fr";
+  const otherPage = assetPath(other === "en" ? `/en${path}` : path || "/");
   return (
     <header className="top band dark">
       <div className="in">
-        <a className="me" href={home ? "#haut" : assetPath("/")}>
+        <a className="me" href={home ? "#haut" : homePath(lang)}>
           Gauthier Defoy
         </a>
         <nav className="nv" aria-label={t("Sections", "Sections")}>
           {sections}
-          {home && other}
         </nav>
+        <a className="lang" href={otherPage} hrefLang={other} lang={other} aria-label={other === "en" ? "Read in English" : "Lire en français"}>
+          <span>{other === "en" ? "English" : "Français"}</span>
+          <abbr>{other.toUpperCase()}</abbr>
+        </a>
         <a className="gh" href={links.github}>
           GitHub
         </a>
@@ -43,7 +50,6 @@ export function SiteHeader({ lang = "fr", home = false }: { lang?: Lang; home?: 
             <a href={`${base}#contact`}>Contact</a>
             <a href={links.github}>GitHub</a>
             <a href={links.linkedin}>LinkedIn</a>
-            {home && other}
           </nav>
         </details>
       </div>
