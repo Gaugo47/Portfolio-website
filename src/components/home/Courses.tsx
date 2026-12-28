@@ -83,15 +83,17 @@ const years: Year[] = [
   },
 ];
 
-const certifications: Array<{ name: Text; detail: Text }> = [
-  { name: same("AI Fundamentals: Foundations for Understanding AI"), detail: ["IBM, novembre 2026", "IBM, November 2026"] },
-  { name: same("Data Fundamentals"), detail: ["IBM, octobre 2026", "IBM, October 2026"] },
+const certifications: Array<{ logo: string; name: Text; detail: Text }> = [
+  { logo: "logo-ibm", name: same("AI Fundamentals: Foundations for Understanding AI"), detail: ["IBM, novembre 2026", "IBM, November 2026"] },
+  { logo: "logo-ibm", name: same("Data Fundamentals"), detail: ["IBM, octobre 2026", "IBM, October 2026"] },
   {
+    logo: "logo-dthinking",
     name: same("Design Thinker"),
     detail: ["dthinking academy, avec le Pôle Léonard de Vinci, novembre 2024", "dthinking academy, with Pôle Léonard de Vinci, November 2024"],
   },
-  { name: same("TOEFL ITP"), detail: ["Anglais, niveau C1, 653 sur 677, décembre 2024", "English, level C1, 653 out of 677, December 2024"] },
+  { logo: "logo-toefl", name: same("TOEFL ITP"), detail: ["Anglais, niveau C1, 653 sur 677, décembre 2024", "English, level C1, 653 out of 677, December 2024"] },
   {
+    logo: "logo-marianne",
     name: ["Brevet d’initiation aéronautique", "French introductory aviation certificate (BIA)"],
     detail: ["Mention Très Bien, juin 2022", "Highest honours, June 2022"],
   },
@@ -166,11 +168,14 @@ export function Courses({ lang }: { lang: Lang }) {
               <li>Applied Probability and Statistics</li>
             </ul>
             <h3 className="cert">{t("Certifications", "Certifications")}</h3>
-            <ul className="ku">
+            <ul className="ku certs">
               {certifications.map((item) => (
                 <li key={item.name[1]}>
-                  {t(...item.name)}
-                  <span>{t(...item.detail)}</span>
+                  <Pic name={item.logo} alt="" sizes="48px" />
+                  <div>
+                    {t(...item.name)}
+                    <span>{t(...item.detail)}</span>
+                  </div>
                 </li>
               ))}
             </ul>

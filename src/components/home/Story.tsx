@@ -147,6 +147,13 @@ function Before({ lang }: { lang: Lang }) {
                 "This is the project most like me: Créalab Augmenté. It started as a picture and ended up hanging from a rail.",
               )}
             </p>
+            <div className="backed">
+              <Pic name="ift-logo" alt={t("Logo de l’IFT", "IFT logo")} sizes="72px" />
+              <p>
+                <b>{t("Soutenu par l’IFT", "Supported by the IFT")}</b>
+                Institute for Future Technologies
+              </p>
+            </div>
           </Year>
 
           <section className="pin photos">

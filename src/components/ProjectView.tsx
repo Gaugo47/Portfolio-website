@@ -91,6 +91,16 @@ export function ProjectView({ slug, lang }: { slug: string; lang: Lang }) {
             </dl>
           </section>
 
+          {support && (
+            <section className="ift">
+              <Pic name={support.logo} alt={support.logoAlt} sizes="96px" />
+              <div>
+                <h3>{support.title}</h3>
+                <p>{support.body}</p>
+              </div>
+            </section>
+          )}
+
           {project.heroImage && scene !== "helicoptere" && (
             <div className="shotbox">
               <Pic name={project.heroImage} alt={project.imageAlt ?? project.title} sizes="(max-width: 1240px) 90vw, 1240px" priority />
@@ -187,16 +197,6 @@ export function ProjectView({ slug, lang }: { slug: string; lang: Lang }) {
                   text: euros(item.totalCost),
                 }))}
               />
-            </section>
-          )}
-
-          {support && (
-            <section className="ift">
-              <Pic name={support.logo} alt={support.logoAlt} sizes="96px" />
-              <div>
-                <h3>{support.title}</h3>
-                <p>{support.body}</p>
-              </div>
             </section>
           )}
 

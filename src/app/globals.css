@@ -237,6 +237,11 @@ summary::-webkit-details-marker { display: none; }
 .cours li { padding-block: 10px; border-top: 1px solid var(--l); font-size: 18px; font-weight: 500; line-height: 1.35; }
 .cours li span { display: block; font-size: 15px; font-weight: 400; color: var(--g); }
 .cert { margin: 40px 0 16px; }
+.certs li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; align-items: center; padding-block: 12px; }
+.certs img { height: 48px; object-fit: contain; }
+.backed { display: flex; gap: 16px; align-items: center; }
+.backed img { width: 72px; flex: none; }
+.backed b { display: block; font-weight: 600; }
 .ku li:last-child { border-bottom: 1px solid var(--l); }
 .end { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 3fr); gap: 40px; align-items: end; padding-block: clamp(64px, 9vw, 140px) 48px; }
 .end > div { display: grid; gap: 26px; }
