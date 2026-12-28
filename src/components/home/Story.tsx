@@ -104,8 +104,8 @@ function Before({ lang }: { lang: Lang }) {
                 <h3>{t("Et sous la coque ?", "And under the shell?")}</h3>
                 <p>
                   {t(
-                    "Deux moteurs, huit pattes, et uniquement des engrenages. Leurs tailles sont choisies pour que toutes les pattes tournent à la même vitesse et poussent du même côté.",
-                    "Two motors, eight legs, and nothing but gears. Their sizes are chosen so that every leg turns at the same speed and pushes the same way.",
+                    "Deux moteurs, huit pattes, et uniquement des engrenages. Les moteurs sont placés tête-bêche et tournent en sens opposés : les huit pattes vont ainsi à la même vitesse et poussent du même côté.",
+                    "Two motors, eight legs, and nothing but gears. The motors sit head to tail and turn in opposite directions, so all eight legs move at the same speed and push the same way.",
                   )}
                 </p>
                 <div className="seg" role="group" aria-label={t("Vue du robot", "Robot view")}>

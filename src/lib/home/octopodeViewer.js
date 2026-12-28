@@ -106,7 +106,10 @@ export function create(box, bin, signal) {
     const d = 0.5 - ((pi - ci) * zi) / TAU;
     return cj + (s * d * TAU) / zj;
   };
+  // Le second bloc est tourné de 180° : son moteur tourne en sens opposé, pour que
+  // les huit pattes poussent le robot du même côté.
   const half = (mod) => {
+    const dir = mod ? -1 : 1;
     const g = new THREE.Group();
     g.rotation.y = mod * Math.PI;
     scene.add(g);
@@ -121,7 +124,7 @@ export function create(box, bin, signal) {
       spin.push([o, rate, phi - TT[k]]);
       return { x, z, k, phi, rate };
     };
-    const A = gear("g6", -0.1047, 0.1217, 1, 0);
+    const A = gear("g6", -0.1047, 0.1217, dir, 0);
     const from = (p, k, x, z) => {
       const t = Math.atan2(x - p.x, z - p.z);
       return gear(k, x, z, (-p.rate * Z[p.k]) / Z[k], mesh(p.phi, Z[p.k], t, Z[k], t + Math.PI, 1));
@@ -136,7 +139,7 @@ export function create(box, bin, signal) {
     h.applyMatrix4(side);
     h.position.set((-0.0797 - C[0]) * U, -0.0795 * U, 0);
     g.add(h);
-    spin.push([put(h, "g2", "dark", mod), 3, mesh(A.phi, 30, Math.PI / 2, 10, Math.PI, -1) - TT.g2]);
+    spin.push([put(h, "g2", "dark", mod), 3 * dir, mesh(A.phi, 30, Math.PI / 2, 10, Math.PI, -1) - TT.g2]);
     for (const [n, q, back, ph] of [
       [D, -1, 0.0437, 0],
       [Gg, -1, 0.0522, Math.PI],

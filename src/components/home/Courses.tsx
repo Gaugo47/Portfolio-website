@@ -2,7 +2,7 @@ import { Pic } from "@/components/Pic";
 import { translator, type Lang } from "@/lib/i18n";
 
 type Text = [fr: string, en: string];
-type Year = { name: Text; place: Text; when: Text; open?: boolean; main: Array<[fr: string, en: string, project?: Text]>; rest: Text };
+type Year = { name: Text; place: Text; when: Text; open?: boolean; main: Array<[fr: string, en: string, project?: Text]>; soft: Text[]; rest: Text };
 
 const same = (text: string): Text => [text, text];
 
@@ -19,6 +19,14 @@ const years: Year[] = [
       ["Technologie de fabrication", "Manufacturing technology"],
       ["Programmation C#", "C# programming"],
       ["Projet PIX 1", "PIX 1 project", ["Robot octopode", "Eight-legged robot"]],
+    ],
+    soft: [
+      ["Améliorer son efficacité individuelle et collective", "Working better, alone and as a team"],
+      ["Se comprendre et comprendre autrui", "Understanding yourself and others"],
+      ["Éthique quotidienne et professionnelle", "Everyday and professional ethics"],
+      ["Développement durable", "Sustainable development"],
+      ["English language and culture", "English language and culture"],
+      ["Hackathon avec les autres écoles du Pôle", "Hackathon with the other De Vinci schools"],
     ],
     rest: [
       "architecture, algorithmes et tableaux, systèmes et réseaux, thermodynamique, TP mesures physiques, outils mathématiques, algèbre, fonctions et suites numériques, dérivation et intégration, espaces vectoriels, probabilités.",
@@ -37,6 +45,14 @@ const years: Year[] = [
       ["Algorithmique et graphes", "Algorithms and graphs", same("Liv’in Paris")],
       ["Projet PIX 2", "PIX 2 project"],
     ],
+    soft: [
+      ["Relations humaines dans la coopération d’équipe", "Human relations in teamwork"],
+      ["Design thinking au service de la créativité", "Design thinking for creativity"],
+      ["Répondre aux attentes du recruteur", "Meeting a recruiter’s expectations"],
+      ["Éthique des technologies et du numérique", "Ethics of technology and digital tools"],
+      ["Green IT et numérique responsable", "Green IT and responsible digital practices"],
+      ["International Week et hackathon", "International Week and hackathon"],
+    ],
     rest: [
       "mécanique générale, mécanique des fluides, techniques expérimentales, énergie, algorithmique et programmation orientée objet, complexité, structures de données, conception de bases de données, analyse à plusieurs variables, algèbre linéaire, séries, espaces euclidiens, statistiques, probabilités, calcul intégral.",
       "general mechanics, fluid mechanics, experimental techniques, energy, algorithms and object-oriented programming, complexity, data structures, database design, multivariable analysis, linear algebra, series, Euclidean spaces, statistics, probability, integral calculus.",
@@ -53,6 +69,11 @@ const years: Year[] = [
       ["Algorithmes d’apprentissage", "Learning algorithms"],
       ["Programmation orientée objet C/C++", "Object-oriented programming in C/C++", ["Jeu de rôle", "Role-playing game"]],
       ["Projet P2IP", "P2IP project"],
+    ],
+    soft: [
+      ["Gestion de projets", "Project management"],
+      ["Gestion financière de l’entreprise", "Corporate financial management"],
+      ["Semestre à l’étranger, entièrement en anglais", "Semester abroad, entirely in English"],
     ],
     rest: [
       "langage Python, bases de données et interopérabilité, calcul des structures simples, systèmes complexes, optimisation et recherche opérationnelle, éco-conception, mécanique des fluides et transferts d’énergie, méthodes numériques, statistiques, équations aux dérivées partielles, intégration et analyse de Fourier, probabilités numériques.",
@@ -75,6 +96,11 @@ const years: Year[] = [
       ["Hardware Software Interface", "Hardware Software Interface"],
       ["Artificial Intelligence in Industry: IoT", "Artificial Intelligence in Industry: IoT"],
       ["Machine Learning", "Machine Learning", ["Prédiction de silice", "Silica prediction"]],
+    ],
+    soft: [
+      ["Gestion de projet, méthode PRINCE2", "Project management, PRINCE2 method"],
+      ["Entrepreneuriat, en mineure Start-Up", "Entrepreneurship, in the start-up minor"],
+      ["Cours enseignés en anglais", "Courses taught in English"],
     ],
     rest: [
       "Production and Industrial Management, Industrial Operations Management, Supply Chain Management, Computational Modeling, Advanced Probability, Statistical Risk Analysis and Game Theory. En mineure Parcours Entreprendre / Startup : IA et entrepreneuriat, AI Tools, No-Code, Workflows & Agents.",
@@ -113,8 +139,8 @@ export function Courses({ lang }: { lang: Lang }) {
                 <h3>ESILV</h3>
                 <p className="mute">
                   {t(
-                    "École d’ingénieurs généraliste. Dans chaque année, les cours les plus liés à la robotique et à l’industrie sont en premier.",
-                    "A general engineering school. In each year, the courses closest to robotics and industry come first.",
+                    "École d’ingénieurs généraliste. Dans chaque année, les cours les plus liés à la robotique et à l’industrie sont en premier. Les soft skills représentent un quart du programme de la prépa.",
+                    "A general engineering school. In each year, the courses closest to robotics and industry come first. Soft skills make up a quarter of the foundation years.",
                   )}
                 </p>
               </div>
@@ -140,6 +166,14 @@ export function Courses({ lang }: { lang: Lang }) {
                       </li>
                     ))}
                   </ul>
+                  <div className="soft">
+                    <h4>Soft skills</h4>
+                    <ul>
+                      {year.soft.map((item) => (
+                        <li key={item[1]}>{t(...item)}</li>
+                      ))}
+                    </ul>
+                  </div>
                   <p className="mute">
                     {t("Aussi au programme : ", "Also covered: ")}
                     {t(...year.rest)}

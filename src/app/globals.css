@@ -236,6 +236,9 @@ summary::-webkit-details-marker { display: none; }
 .det ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
 .cours li { padding-block: 10px; border-top: 1px solid var(--l); font-size: 18px; font-weight: 500; line-height: 1.35; }
 .cours li span { display: block; font-size: 15px; font-weight: 400; color: var(--g); }
+.soft { background: var(--pale); padding: 18px 20px 12px; }
+.soft h4 { margin: 0 0 8px; font-size: 18px; font-weight: 600; line-height: 1.35; }
+.cours .soft li { border: 0; padding-block: 5px; font-size: 16px; font-weight: 400; }
 .cert { margin: 40px 0 16px; }
 .certs li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 16px; align-items: center; padding-block: 12px; }
 .certs img { height: 48px; object-fit: contain; }
