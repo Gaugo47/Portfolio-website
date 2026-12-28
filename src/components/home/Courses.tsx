@@ -133,6 +133,21 @@ export function Courses({ lang }: { lang: Lang }) {
         <h2>{t("Les cours que j’ai suivis", "The courses I have taken")}</h2>
         <div className="cours">
           <div>
+            <figure className="campus">
+              <Pic
+                name="campus-esilv"
+                alt={t("L’entrée du Pôle Léonard de Vinci et ses façades courbes, à La Défense", "The entrance of Pôle Léonard de Vinci and its curved façades, in La Défense")}
+                sizes="(max-width: 1000px) 90vw, 60vw"
+              />
+              <figcaption>
+                {t("Le campus de l’ESILV à Paris La Défense", "The ESILV campus in Paris La Défense")}
+                <small>
+                  <a href="https://commons.wikimedia.org/wiki/File:P%C3%B4le_universitaire_L%C3%A9onard-de-Vinci_%C3%A0_Paris_La_D%C3%A9fense.jpg">
+                    Photo YtoSu, CC BY-SA 4.0, {t("recadrée", "cropped")}
+                  </a>
+                </small>
+              </figcaption>
+            </figure>
             <div className="lg">
               <Pic name="logo-esilv" alt={t("Logo de l’ESILV", "ESILV logo")} sizes="84px" />
               <div>
@@ -183,6 +198,21 @@ export function Courses({ lang }: { lang: Lang }) {
             ))}
           </div>
           <div>
+            <figure className="campus">
+              <Pic
+                name="campus-kasetsart"
+                alt={t("Le grand auditorium de Kasetsart, au toit rose, entre deux grands arbres", "Kasetsart’s main auditorium, with its pink roof, between two large trees")}
+                sizes="(max-width: 1000px) 90vw, 35vw"
+              />
+              <figcaption>
+                {t("Le grand auditorium de Kasetsart, à Bangkok", "Kasetsart’s main auditorium, in Bangkok")}
+                <small>
+                  <a href="https://commons.wikimedia.org/wiki/File:Kasetsart_University_Auditorium.jpg">
+                    Photo David Supervid, CC BY-SA 4.0, {t("recadrée", "cropped")}
+                  </a>
+                </small>
+              </figcaption>
+            </figure>
             <div className="lg">
               <Pic name="logo-kasetsart" alt={t("Logo de Kasetsart University", "Kasetsart University logo")} sizes="84px" />
               <div>

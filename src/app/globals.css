@@ -216,6 +216,9 @@ input[type="range"] { width: 100%; height: 32px; accent-color: #000; margin: 0; 
 .sk { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
 .sk div { border-top: 1px solid var(--ld); padding-block: 20px; display: grid; gap: 6px; align-content: start; }
 .cours { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 48px 56px; align-items: start; }
+.campus { margin-bottom: 28px; }
+.campus img { height: clamp(200px, 25vw, 310px); object-fit: cover; }
+.campus small { display: block; font-size: 13px; }
 .lg { display: flex; gap: 20px; align-items: center; margin-bottom: 24px; min-height: 104px; }
 .lg img { width: 84px; height: 84px; flex: none; }
 .lg h3 { margin-bottom: 4px; }
@@ -306,6 +309,7 @@ footer { overflow: hidden; }
 @media (max-width: 1000px) {
   .cours { grid-template-columns: minmax(0, 1fr); }
   .lg { min-height: 0; }
+  .campus img { height: auto; aspect-ratio: 16 / 9; }
   .card { grid-column: span 3; }
   .top .in, .nv { gap: 20px; }
 }
