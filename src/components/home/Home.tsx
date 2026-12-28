@@ -58,7 +58,11 @@ export function Home({ lang }: { lang: Lang }) {
       <section className="hero band dark">
         <div className="in">
           <div className="txt">
-            <h1>{t("Je construis des robots.", "I build robots.")}</h1>
+            <h1>
+              {t("Curiosité,", "Curiosity,")} <br />
+              {t("adaptabilité,", "adaptability,")} <br />
+              {t("créativité.", "creativity.")}
+            </h1>
             <p>
               {t(
                 "Je suis en 4e année à l’ESILV, en robotique. Je cherche un stage de 4 à 5 mois, du 12 avril au 31 août 2027.",

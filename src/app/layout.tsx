@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fr_FR",
     alternateLocale: "en_US",
-    images: [{ url: `${site}/partage.jpg`, width: 1200, height: 630, alt: "Je construis des robots. Gauthier Defoy" }],
+    images: [{ url: `${site}/partage.jpg`, width: 1200, height: 630, alt: "Curiosité, adaptabilité, créativité. Gauthier Defoy, ESILV" }],
   },
   twitter: { card: "summary_large_image" },
 };

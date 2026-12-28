@@ -25,7 +25,7 @@ body {
 h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
 ul { padding: 0; list-style: none; }
 h1, h2, h3 { font-weight: 500; letter-spacing: -0.03em; line-height: 1.04; text-wrap: balance; }
-h1 { font-size: clamp(46px, 7vw, 100px); }
+h1 { font-size: clamp(46px, 6.2vw, 92px); }
 h2 { font-size: clamp(32px, 4.4vw, 58px); }
 h3 { font-size: clamp(23px, 2.2vw, 30px); line-height: 1.15; letter-spacing: -0.02em; }
 p { max-width: 62ch; text-wrap: pretty; }
@@ -75,7 +75,8 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 .hero p { font-size: clamp(18px, 1.5vw, 21px); max-width: 44ch; }
 .bust { position: relative; width: 112%; margin-left: -6%; align-self: end; }
 .bust img { transition: opacity 0.8s; }
-.robot3d { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s; filter: grayscale(1); pointer-events: none;
+/* Plus large que l’image, pour ne pas couper les bras quand le robot les écarte */
+.robot3d { position: absolute; inset: 0 -22%; opacity: 0; transition: opacity 0.8s; filter: grayscale(1); pointer-events: none;
   /* Même cadrage que l’image, avec les jambes qui se perdent dans le noir */
   transform: translateY(-8%); -webkit-mask-image: linear-gradient(#000 74%, transparent 98%); mask-image: linear-gradient(#000 74%, transparent 98%); }
 .robot3d canvas { display: block; width: 100% !important; height: 100% !important; }
