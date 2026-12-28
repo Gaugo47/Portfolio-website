@@ -76,6 +76,7 @@ export function Home({ lang }: { lang: Lang }) {
               <a href="#parcours">{t("Mon parcours", "My journey")}</a>
               <a href="#projets">{t("Mes projets", "My projects")}</a>
               <a href={links.linkedin}>LinkedIn</a>
+              <a href={links.github}>GitHub</a>
             </div>
           </div>
           <div className="bust">

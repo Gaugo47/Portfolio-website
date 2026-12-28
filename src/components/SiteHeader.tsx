@@ -22,8 +22,10 @@ export function SiteHeader({ lang = "fr", home = false, path = "" }: SiteHeaderP
       {label}
     </a>
   ));
-  const other = lang === "fr" ? "en" : "fr";
-  const otherPage = assetPath(other === "en" ? `/en${path}` : path || "/");
+  const languages = [
+    { id: "fr", href: assetPath(path || "/"), label: "Lire en français" },
+    { id: "en", href: assetPath(`/en${path}`), label: "Read in English" },
+  ] as const;
   return (
     <header className="top band dark">
       <div className="in">
@@ -33,16 +35,23 @@ export function SiteHeader({ lang = "fr", home = false, path = "" }: SiteHeaderP
         <nav className="nv" aria-label={t("Sections", "Sections")}>
           {sections}
         </nav>
-        <a className="lang" href={otherPage} hrefLang={other} lang={other} aria-label={other === "en" ? "Read in English" : "Lire en français"}>
-          <span>{other === "en" ? "English" : "Français"}</span>
-          <abbr>{other.toUpperCase()}</abbr>
-        </a>
         <a className="gh" href={links.github}>
           GitHub
         </a>
         <a className="btn" href={assetPath(links.cv)}>
           CV
         </a>
+        <div className="lang" role="group" aria-label={t("Langue du site", "Site language")}>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c-6 6-6 12 0 18M12 3c6 6 6 12 0 18" />
+          </svg>
+          {languages.map(({ id, href, label }) => (
+            <a key={id} href={href} lang={id} hrefLang={id} aria-label={label} aria-current={id === lang ? "true" : undefined}>
+              {id.toUpperCase()}
+            </a>
+          ))}
+        </div>
         <details className="menu">
           <summary>Menu</summary>
           <nav className="band" aria-label="Menu">
