@@ -161,6 +161,9 @@ input[type="range"] { width: 100%; height: 32px; accent-color: #000; margin: 0; 
 .row img { aspect-ratio: 16 / 10; object-fit: cover; background: var(--pale); }
 .row > div { display: grid; gap: 12px; }
 .row a { font-weight: 500; }
+.viva { display: grid; grid-template-columns: minmax(0, 2.37fr) minmax(0, 1fr); gap: 16px; }
+.viva img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--pale); }
+.viva figure:last-child img { aspect-ratio: 3 / 4; }
 .tri { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .tri video, .tri img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; background: var(--pale); }
 .wide { padding-bottom: var(--gap); display: grid; gap: 26px; }
@@ -358,6 +361,8 @@ footer { overflow: hidden; }
   .near picture { order: -1; }
   .near img { order: -1; }
   .near > div { padding: 4px 20px 28px; }
+  .viva { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .viva figure:last-child img { aspect-ratio: 4 / 5; object-position: 50% 80%; }
   .tri { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
   /* La séquence photo garde son principe : image fixe en haut, texte qui passe dessous. */

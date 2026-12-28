@@ -362,6 +362,34 @@ function Before({ lang }: { lang: Lang }) {
                 <a href={projectPath("smart-screen", lang)}>{t("Voir le projet Smart Screen", "See Smart Screen")}</a>
               </div>
             </div>
+
+            <h2 className="next">{t("Je vais voir ce qui arrive ensuite", "I go and see what comes next")}</h2>
+            <div className="viva">
+              <figure>
+                <Pic
+                  name="nvidia-gtc"
+                  alt={t("Jensen Huang seul sur scène devant un écran géant et une salle pleine", "Jensen Huang alone on stage in front of a giant screen and a full house")}
+                  sizes="(max-width: 800px) 100vw, 55vw"
+                />
+                <figcaption>{t("Jensen Huang, patron de Nvidia, vu de ma place", "Jensen Huang, CEO of Nvidia, seen from my seat")}</figcaption>
+              </figure>
+              <figure>
+                <Pic name="vivatech" alt={t("Gauthier montre son badge étudiant VivaTech", "Gauthier showing his VivaTech student badge")} sizes={QUARTER} />
+                <figcaption>{t("À VivaTech, à Paris", "At VivaTech, in Paris")}</figcaption>
+              </figure>
+            </div>
+            <p>
+              {t(
+                "En juin 2025, je vais à VivaTech et j’assiste à la conférence GTC de Nvidia, présentée par Jensen Huang. Il y parle d’IA, de robots et de jumeaux numériques : des usines recréées en 3D, que l’on teste avant de toucher aux vraies.",
+                "In June 2025, I go to VivaTech and attend Nvidia’s GTC conference, presented by Jensen Huang. He talks about AI, robots and digital twins: factories recreated in 3D, tested before anyone touches the real ones.",
+              )}
+            </p>
+            <p>
+              {t(
+                "Robotique, jumeaux numériques, IA : ce sont les sujets qui me passionnent le plus. J’y vais pour voir les dernières technologies de près et rester à jour.",
+                "Robotics, digital twins, AI: these are the subjects I am most passionate about. I go to see the latest technologies up close and stay up to date.",
+              )}
+            </p>
           </Year>
         </div>
       </div>
@@ -399,7 +427,7 @@ function After({ lang }: { lang: Lang }) {
               <Pic name="nearly" alt={t("L’application Nearly sur un téléphone", "The Nearly app on a phone")} sizes={HALF} />
             </div>
             <div className="row">
-              <Pic name="pitch" alt={t("Gauthier présente debout devant une classe, à côté d’un écran", "Gauthier presenting to a class, next to a screen")} sizes={HALF} />
+              <Pic name="pitch" alt={t("Gauthier, debout près d’un écran, présente devant une salle de cours remplie", "Gauthier, standing by a screen, presenting to a full classroom")} sizes={HALF} />
               <div>
                 <h3>{t("Construire, puis convaincre", "Build, then convince")}</h3>
                 <p>
