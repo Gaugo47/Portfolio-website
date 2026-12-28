@@ -109,6 +109,34 @@ const years: Year[] = [
   },
 ];
 
+// Sources : esilv.fr/ingenieur/classement (L’Étudiant, L’Usine Nouvelle), alumni.devinci.fr (Le Figaro),
+// QS World University Rankings by Subject 2026.
+const rankings: Record<"esilv" | "kasetsart", Array<{ rank: Text; detail: Text }>> = {
+  esilv: [
+    { rank: ["3e", "3rd"], detail: ["école d’ingénieurs post-bac, L’Étudiant 2026", "French post-secondary engineering school, L’Étudiant 2026"] },
+    { rank: ["4e", "4th"], detail: ["sur 93 écoles post-bac, Le Figaro 2026", "out of 93 post-secondary schools, Le Figaro 2026"] },
+    { rank: same("Top 10"), detail: ["des écoles d’ingénieurs, L’Usine Nouvelle 2026", "of all French engineering schools, L’Usine Nouvelle 2026"] },
+  ],
+  kasetsart: [
+    { rank: ["1re", "1st"], detail: ["de Thaïlande en agriculture et foresterie, QS 2026", "in Thailand for agriculture and forestry, QS 2026"] },
+    { rank: ["74e", "74th"], detail: ["mondiale dans ce même classement", "worldwide in the same ranking"] },
+  ],
+};
+
+function Rankings({ school, lang }: { school: keyof typeof rankings; lang: Lang }) {
+  const t = translator(lang);
+  return (
+    <ul className="rank" aria-label={t("Classements", "Rankings")}>
+      {rankings[school].map(({ rank, detail }) => (
+        <li key={detail[1]}>
+          <b>{t(...rank)}</b>
+          <span>{t(...detail)}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 const certifications: Array<{ logo: string; name: Text; detail: Text }> = [
   { logo: "logo-ibm", name: same("AI Fundamentals: Foundations for Understanding AI"), detail: ["IBM, novembre 2026", "IBM, November 2026"] },
   { logo: "logo-ibm", name: same("Data Fundamentals"), detail: ["IBM, octobre 2026", "IBM, October 2026"] },
@@ -134,19 +162,12 @@ export function Courses({ lang }: { lang: Lang }) {
         <div className="cours">
           <div>
             <figure className="campus">
-              <Pic
-                name="campus-esilv"
-                alt={t("L’entrée du Pôle Léonard de Vinci et ses façades courbes, à La Défense", "The entrance of Pôle Léonard de Vinci and its curved façades, in La Défense")}
-                sizes="(max-width: 1000px) 90vw, 60vw"
-              />
-              <figcaption>
-                {t("Le campus de l’ESILV à Paris La Défense", "The ESILV campus in Paris La Défense")}
-                <small>
-                  <a href="https://commons.wikimedia.org/wiki/File:P%C3%B4le_universitaire_L%C3%A9onard-de-Vinci_%C3%A0_Paris_La_D%C3%A9fense.jpg">
-                    Photo YtoSu, CC BY-SA 4.0, {t("recadrée", "cropped")}
-                  </a>
-                </small>
-              </figcaption>
+              <div>
+                <Pic name="campus-parc-entree" alt={t("Les façades en bois du campus du Parc", "The timber façades of the Campus du Parc")} sizes="(max-width: 1000px) 45vw, 240px" />
+                <Pic name="campus-parc-defense" alt={t("Le campus du Parc vu du ciel, devant les tours de La Défense", "The Campus du Parc from above, in front of the La Défense towers")} sizes="(max-width: 1000px) 45vw, 240px" />
+                <Pic name="campus-parc-jardins" alt={t("Le campus du Parc et ses toits plantés", "The Campus du Parc and its planted roofs")} sizes="(max-width: 1000px) 45vw, 240px" />
+              </div>
+              <figcaption>{t("Le campus du Parc, à Paris La Défense : l’entrée, puis deux vues d’architecte", "The Campus du Parc, in Paris La Défense: the entrance, then two architect’s renderings")}</figcaption>
             </figure>
             <div className="lg">
               <Pic name="logo-esilv" alt={t("Logo de l’ESILV", "ESILV logo")} sizes="84px" />
@@ -160,6 +181,7 @@ export function Courses({ lang }: { lang: Lang }) {
                 </p>
               </div>
             </div>
+            <Rankings school="esilv" lang={lang} />
             {years.map((year) => (
               <details key={year.name[1]} name="annee" open={year.open}>
                 <summary>
@@ -199,19 +221,11 @@ export function Courses({ lang }: { lang: Lang }) {
           </div>
           <div>
             <figure className="campus">
-              <Pic
-                name="campus-kasetsart"
-                alt={t("Le grand auditorium de Kasetsart, au toit rose, entre deux grands arbres", "Kasetsart’s main auditorium, with its pink roof, between two large trees")}
-                sizes="(max-width: 1000px) 90vw, 35vw"
-              />
-              <figcaption>
-                {t("Le grand auditorium de Kasetsart, à Bangkok", "Kasetsart’s main auditorium, in Bangkok")}
-                <small>
-                  <a href="https://commons.wikimedia.org/wiki/File:Kasetsart_University_Auditorium.jpg">
-                    Photo David Supervid, CC BY-SA 4.0, {t("recadrée", "cropped")}
-                  </a>
-                </small>
-              </figcaption>
+              <div>
+                <Pic name="kasetsart-bassin" alt={t("Le grand auditorium de Kasetsart derrière sa fontaine, entre des arbres roses en fleurs", "Kasetsart’s main auditorium behind its fountain, between pink trees in bloom")} sizes="(max-width: 1000px) 45vw, 240px" />
+                <Pic name="kasetsart-atrium" alt={t("Un atrium planté de l’université, avec les drapeaux des pays d’Asie du Sud-Est", "A planted atrium at the university, with the flags of South-East Asian countries")} sizes="(max-width: 1000px) 45vw, 240px" />
+              </div>
+              <figcaption>{t("Le campus de Kasetsart, à Bangkok", "The Kasetsart campus, in Bangkok")}</figcaption>
             </figure>
             <div className="lg">
               <Pic name="logo-kasetsart" alt={t("Logo de Kasetsart University", "Kasetsart University logo")} sizes="84px" />
@@ -225,6 +239,7 @@ export function Courses({ lang }: { lang: Lang }) {
                 </p>
               </div>
             </div>
+            <Rankings school="kasetsart" lang={lang} />
             <ul className="ku">
               <li>Machine Vision in Robotics</li>
               <li>Industrial Automation and Control</li>
