@@ -75,11 +75,11 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 .hero p { font-size: clamp(18px, 1.5vw, 21px); max-width: 44ch; }
 .bust { position: relative; width: 112%; margin-left: -6%; align-self: end; }
 .bust img { transition: opacity 0.8s; }
-.live { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s; filter: grayscale(1); pointer-events: none;
+.robot3d { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s; filter: grayscale(1); pointer-events: none;
   /* Même cadrage que l’image, avec les jambes qui se perdent dans le noir */
   transform: translateY(-8%); -webkit-mask-image: linear-gradient(#000 74%, transparent 98%); mask-image: linear-gradient(#000 74%, transparent 98%); }
-.live canvas { display: block; width: 100% !important; height: 100% !important; }
-.ready .live { opacity: 1; }
+.robot3d canvas { display: block; width: 100% !important; height: 100% !important; }
+.ready .robot3d { opacity: 1; }
 .ready img { opacity: 0; }
 
 /* Chapitres par année */
@@ -129,7 +129,7 @@ input[type="range"] { width: 100%; height: 32px; accent-color: #000; margin: 0; 
 .m2 { pointer-events: none; opacity: 0; }
 .m2 .in { height: 100%; display: flex; align-items: center; }
 .m2 .mt { width: min(33%, 400px); }
-.m2 .mt.live { position: static; opacity: 1; filter: none; pointer-events: auto; }
+.m2 .mt.live { pointer-events: auto; }
 .morph.flat { height: 100svh; }
 .ph { display: flex; gap: 11px; align-items: center; padding: 11px 14px; font-size: 15px; line-height: 1.25; }
 .ph img { width: 40px; height: 40px; border-radius: 50%; }
@@ -384,7 +384,7 @@ footer { overflow: hidden; }
   .nums { grid-template-columns: minmax(0, 1fr); }
   .ift { grid-template-columns: 72px minmax(0, 1fr); }
 }
-@media (max-width: 380px) {
+@media (max-width: 350px) {
   .gh { display: none; }
 }
 /* Téléphone à l’horizontale : tout doit tenir dans une faible hauteur. */

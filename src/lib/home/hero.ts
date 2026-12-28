@@ -19,7 +19,7 @@ export function hero(signal: AbortSignal) {
       const canvas = document.createElement("canvas");
       canvas.setAttribute("aria-hidden", "true");
       const holder = document.createElement("div");
-      holder.className = "live";
+      holder.className = "robot3d";
       holder.append(canvas);
       box.append(holder);
       const app = new Application(canvas);
@@ -39,7 +39,7 @@ export function hero(signal: AbortSignal) {
       observer.observe(box);
       signal.addEventListener("abort", () => observer.disconnect());
     } catch {
-      box.querySelector(".live")?.remove();
+      box.querySelector(".robot3d")?.remove();
     }
   };
 
