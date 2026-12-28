@@ -109,12 +109,12 @@ const years: Year[] = [
   },
 ];
 
-// Sources : esilv.fr/ingenieur/classement (L’Étudiant, L’Usine Nouvelle), alumni.devinci.fr (Le Figaro),
+// Sources : esilv.fr/ingenieur/classement (L’Étudiant, L’Usine Nouvelle), esilv.fr/classement-ecole-ingenieurs-le-figaro,
 // QS World University Rankings by Subject 2026.
 const rankings: Record<"esilv" | "kasetsart", Array<{ rank: Text; detail: Text }>> = {
   esilv: [
-    { rank: ["3e", "3rd"], detail: ["école d’ingénieurs post-bac, L’Étudiant 2026", "French post-secondary engineering school, L’Étudiant 2026"] },
-    { rank: ["4e", "4th"], detail: ["sur 93 écoles post-bac, Le Figaro 2026", "out of 93 post-secondary schools, Le Figaro 2026"] },
+    { rank: ["2e", "2nd"], detail: ["sur 94 écoles d’ingénieurs post-bac, Le Figaro 2027", "out of 94 French post-secondary engineering schools, Le Figaro 2027"] },
+    { rank: ["3e", "3rd"], detail: ["des écoles d’ingénieurs post-bac, L’Étudiant 2026", "among post-secondary engineering schools, L’Étudiant 2026"] },
     { rank: same("Top 10"), detail: ["des écoles d’ingénieurs, L’Usine Nouvelle 2026", "of all French engineering schools, L’Usine Nouvelle 2026"] },
   ],
   kasetsart: [
