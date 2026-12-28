@@ -75,7 +75,9 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 .hero p { font-size: clamp(18px, 1.5vw, 21px); max-width: 44ch; }
 .bust { position: relative; width: 112%; margin-left: -6%; align-self: end; }
 .bust img { transition: opacity 0.8s; }
-.live { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s; filter: grayscale(1); pointer-events: none; }
+.live { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s; filter: grayscale(1); pointer-events: none;
+  /* Même cadrage que l’image, avec les jambes qui se perdent dans le noir */
+  transform: translateY(-8%); -webkit-mask-image: linear-gradient(#000 74%, transparent 98%); mask-image: linear-gradient(#000 74%, transparent 98%); }
 .live canvas { display: block; width: 100% !important; height: 100% !important; }
 .ready .live { opacity: 1; }
 .ready img { opacity: 0; }

@@ -44,7 +44,7 @@ const contentSecurityPolicy = [
   "connect-src 'self' data: blob: https://prod.spline.design https://*.spline.design https://www.gstatic.com https://unpkg.com",
   "child-src 'self' blob:",
   "worker-src 'self' blob:",
-  "media-src 'self' blob:",
+  "media-src 'self' data: blob:",
   "form-action 'self'",
   "upgrade-insecure-requests",
 ].join("; ");
